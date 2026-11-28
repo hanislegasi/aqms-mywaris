@@ -13,6 +13,12 @@
 
 <body class="bg-gray-100 min-h-screen" style="font-family: Inter, sans-serif;">
 
+<!-- PAPARAN TELEFON (AQC) — diisi oleh aqc-mobile.js -->
+<div id="aqcMobile" class="md:hidden"></div>
+
+<!-- PAPARAN DESKTOP (tidak berubah) -->
+<div class="hidden md:block">
+
 <!-- HEADER -->
 <div class="bg-[#153638] text-white p-5 shadow">
 <div class="flex justify-between items-center">
@@ -32,19 +38,6 @@
 <button id="profileBtn" class="bg-blue-600 text-white px-5 py-3 rounded-xl hover:bg-blue-700 transition shadow">Profile</button>
 </div>
  
-<div id="profileModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-    <div class="bg-white rounded-2xl p-6 w-[600px] shadow-2xl">
-        <h2 class="text-xl font-bold mb-4 text-[#153638]">Consultant Profile</h2>
-        <div id="profileContent" class="text-gray-700 space-y-2">Loading...</div>
-        
-        <div class="mt-6 flex gap-3">
-            <button id="editProfileBtn" class="flex-1 bg-blue-600 text-white px-5 py-3 rounded-xl hover:bg-blue-700 transition font-semibold">Edit Profile</button>
-            <button id="closeProfile" class="flex-1 bg-red-500 text-white px-5 py-3 rounded-xl hover:bg-red-600 transition font-semibold">Tutup</button>
-        </div>
-        
-    </div>
-</div>
-
 <div class="grid lg:grid-cols-3 gap-5 mb-5">
     <!-- Career -->
    <div id="promotionCard" class="bg-white rounded-2xl shadow p-6">Loading...</div>
@@ -287,8 +280,30 @@
     </div>
 </div>
 
+</div><!-- /p-5 -->
+</div><!-- /desktop -->
+
+<div id="profileModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-6 w-[600px] max-w-[92vw] max-h-[90vh] overflow-y-auto shadow-2xl">
+        <h2 class="text-xl font-bold mb-4 text-[#153638]">Consultant Profile</h2>
+        <div id="profileContent" class="text-gray-700 space-y-2">Loading...</div>
+        
+        <div class="mt-6 flex gap-3">
+            <button id="editProfileBtn" class="flex-1 bg-blue-600 text-white px-5 py-3 rounded-xl hover:bg-blue-700 transition font-semibold">Edit Profile</button>
+            <button id="closeProfile" class="flex-1 bg-red-500 text-white px-5 py-3 rounded-xl hover:bg-red-600 transition font-semibold">Tutup</button>
+        </div>
+        
+        <div class="md:hidden mt-3 grid grid-cols-2 gap-3">
+            <a href="change-password.html" class="text-center border border-gray-300 text-[#153638] px-4 py-3 rounded-xl font-semibold text-sm">Tukar Kata Laluan</a>
+            <button type="button" id="logoutBtnM" class="bg-gray-800 text-white px-4 py-3 rounded-xl font-semibold text-sm">Log Keluar</button>
+        </div>
+    </div>
+</div>
+
+
 <script type="module">
 import { db, auth } from './firebase.js';
+import { binaAqcMobile } from './aqc-mobile.js';
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { doc, getDoc, getDocs, collection, updateDoc, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -860,6 +875,29 @@ onAuthStateChanged(auth, async(user)=>{
     document.getElementById("profileBtn")?.addEventListener("click",()=>{ document.getElementById("profileModal").classList.remove("hidden"); });
     document.getElementById("closeProfile")?.addEventListener("click",()=>{ document.getElementById("profileModal").classList.add("hidden"); });
     document.getElementById("logoutBtn").addEventListener("click", async()=>{ await signOut(auth); window.location.href = "index.html"; });
+    document.getElementById("logoutBtnM")?.addEventListener("click", async()=>{ await signOut(auth); window.location.href = "index.html"; });
+
+    // 14. PAPARAN TELEFON (guna data yang sama)
+    const rb = document.getElementById("renewalBanner");
+    binaAqcMobile({
+        data, isExpired, bannerHTML: rb && !rb.classList.contains("hidden") ? rb.innerHTML : "",
+        earned, paid, outstanding, totalCommission, totalOverriding, totalMyUsb,
+        activeClients, totalSales, overridingSales, totalRecruits,
+        nextLevel, salesProgress, recruitProgress, remainingSales, remainingRecruit, targetRecruits,
+        isDemoteWarning, maintainSalesReq, maintainRecruitReq,
+        timeline: {
+            approved_done: t_approved, approved_pending: s_approved,
+            printed_done: t_printed, printed_pending: s_printed,
+            sent_done: t_sent, sent_pending: s_sent,
+            akad_done: t_akad, akad_pending: s_akad,
+            stamping_done: t_stamping, stamping_pending: s_stamping,
+            handover_done: t_handover, handover_pending: s_handover,
+            received_done: t_received
+        },
+        pie: [wasiatSales, hibahSales, sepencarianSales, mawarisSales, corpPremiumSales, corpTunggalSales, corpKongsiSales, corpZurriSales],
+        monthlySales: [1,2,3,4,5,6,7,8,9,10,11,12].map(m => monthlySales[m]),
+        monthlyCommission, monthlyOverride
+    });
 
 }); 
 </script>
