@@ -71,13 +71,13 @@ export function navMobile(aktif, pautan) {
   return `
   <nav aria-label="Navigasi utama" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-gray-200 grid grid-cols-5 px-1 pt-1.5" style="padding-bottom: max(10px, env(safe-area-inset-bottom))">
     ${tab.map(t => {
-      const svg = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IKON_NAV[t.id]}"></path></svg>`;
-      const isi = `${svg}<span class="text-[11px] font-semibold">${t.label}</span>`;
+      const svg = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IKON_NAV[t.id]}"></path></svg>`;
+      const isi = `${svg}<span class="text-[10px] font-semibold">${t.label}</span>`;
       if (!t.href) {
-        return `<span aria-disabled="true" class="flex flex-col items-center gap-1 py-1.5 min-h-[52px] text-gray-300">${isi}</span>`;
+        return `<span aria-disabled="true" class="flex flex-col items-center gap-1 py-1.5 min-h-[48px] text-gray-300">${isi}</span>`;
       }
       const warna = t.id === aktif ? "text-[#153638]" : "text-gray-500";
-      return `<a href="${t.href}" ${t.id === aktif ? 'aria-current="page"' : ""} class="flex flex-col items-center gap-1 py-1.5 min-h-[52px] ${warna}">${isi}</a>`;
+      return `<a href="${t.href}" ${t.id === aktif ? 'aria-current="page"' : ""} class="flex flex-col items-center gap-1 py-1.5 min-h-[48px] ${warna}">${isi}</a>`;
     }).join("")}
   </nav>`;
 }
