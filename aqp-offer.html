@@ -26,6 +26,7 @@
     </style>
     <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mobile.css">
+<script src="a4-skala.js"></script>
 </head>
 
 <body class="m-kemas bg-gray-50 min-h-screen">
@@ -116,7 +117,7 @@
         </div>
 
         <div id="previewContainer" class="flex-1 overflow-y-auto a4-preview-wrapper shadow-inner bg-gray-200 py-8">
-            <div id="scale-wrapper" class="shadow-lg mx-auto bg-white h-max" style="width: 210mm; min-height: 297mm; box-sizing: border-box; transform-origin: top center;">
+            <div id="scale-wrapper" class="a4-doc shadow-lg mx-auto bg-white h-max" style="width: 210mm; min-height: 297mm; box-sizing: border-box; transform-origin: top center;">
                 
                 <div id="offerLetterTemplate" style="padding: 25mm; height: max-content; font-family: 'Times New Roman', serif; color: #222; line-height: 1.6; box-sizing: border-box; text-align: justify;">                
         
@@ -500,26 +501,8 @@
     });
 
     function updateScale() {
-        const container = document.getElementById('previewContainer');
-        const wrapper = document.getElementById('scale-wrapper');
-        if (!container || !wrapper) return;
-
-        const targetWidth = 794;
-        const padding = 40;
-        const containerWidth = container.clientWidth;
-
-        if (containerWidth < (targetWidth + padding)) {
-            const scale = (containerWidth - padding) / targetWidth;
-            wrapper.style.transform = `scale(${scale})`;
-            const actualHeight = wrapper.offsetHeight;
-            const scaledHeight = actualHeight * scale;
-            wrapper.style.marginBottom = `-${actualHeight - scaledHeight}px`;
-        } else {
-            wrapper.style.transform = 'scale(1)';
-            wrapper.style.marginBottom = '0px';
-        }
+        window.skalaA4(document.getElementById('previewContainer'), document.getElementById('scale-wrapper'), 44);
     }
-    window.addEventListener('resize', updateScale);
 
 </script>
 </body>

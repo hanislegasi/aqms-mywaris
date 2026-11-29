@@ -27,6 +27,7 @@
     </style>
     <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mobile.css">
+<script src="a4-skala.js"></script>
 </head>
 
 <body class="m-kemas bg-gray-100 min-h-screen">
@@ -82,10 +83,10 @@
         </div>
 
         <!-- Ruangan Scroll A4 -->
-        <div class="flex-1 overflow-y-auto a4-preview-wrapper shadow-inner">
+        <div id="cp58Bekas" class="flex-1 overflow-y-auto a4-preview-wrapper shadow-inner" style="align-items:flex-start">
             
             <!-- TEMPLAT BORANG CP58 STANDARD LHDN -->
-            <div id="cp58Template" class="shadow-lg" style="width: 210mm; min-height: 297mm; padding: 20mm; background: white; font-family: 'Arial', sans-serif; color: #000; line-height: 1.5; box-sizing: border-box; position: relative;">
+            <div id="cp58Template" class="a4-doc shadow-lg" style="width: 210mm; min-height: 297mm; padding: 20mm; background: white; font-family: 'Arial', sans-serif; color: #000; line-height: 1.5; box-sizing: border-box; position: relative;">
                 
                 <!-- HEADER LHDN -->
                 <div style="text-align: right; font-weight: bold; font-size: 18px; margin-bottom: 10px;">
@@ -362,6 +363,8 @@
         // Tunjukkan Modal Preview
         modal.classList.remove("hidden");
         modal.classList.add("flex");
+        // Kecilkan kertas A4 supaya muat skrin telefon
+        setTimeout(() => window.skalaA4(document.getElementById("cp58Bekas"), document.getElementById("cp58Template"), 44), 50);
     });
 
     // FUNGSI MUAT TURUN PDF
@@ -383,12 +386,15 @@
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
         };
 
+        const tfAsal = templateEl.style.transform;
+        templateEl.style.transform = "none";
         try {
             await html2pdf().set(options).from(templateEl).save();
         } catch (err) {
             console.error("Gagal menjana Borang CP58.", err);
             alert("Ralat menjana PDF.");
         } finally {
+            templateEl.style.transform = tfAsal;
             icon.innerHTML = originalContent;
             btn.classList.remove("pointer-events-none", "opacity-70");
         }

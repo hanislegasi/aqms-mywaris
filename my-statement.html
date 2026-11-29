@@ -35,6 +35,7 @@
     </style>
     <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mobile.css">
+<script src="a4-skala.js"></script>
 </head>
 
 <body class="m-kemas bg-gray-100 min-h-screen">
@@ -132,7 +133,7 @@
         <div id="previewContainer" class="flex-1 overflow-y-auto a4-preview-wrapper shadow-inner bg-gray-200 py-8">
             
             <!-- Wrapper untuk Kertas Putih (Web Preview Sahaja) -->
-            <div id="scale-wrapper" class="shadow-lg mx-auto bg-white h-max" style="width: 210mm; padding: 25mm; box-sizing: border-box; transform-origin: top center;">
+            <div id="scale-wrapper" class="a4-doc shadow-lg mx-auto bg-white h-max" style="width: 210mm; padding: 25mm; box-sizing: border-box; transform-origin: top center;">
                 
                 <!-- TEMPLAT SEBENAR YANG AKAN DI-CONVERT KE PDF (Tiada Padding, Biar JS Urus Margin) -->
                 <div id="aqcLetterTemplate" style="font-family: 'Times New Roman', serif; color: #222; line-height: 1.6; box-sizing: border-box; text-align: justify;">                
@@ -529,34 +530,8 @@ document.getElementById("tcStatus").innerText =
     // FUNGSI AUTO-SCALE UNTUK PREVIEW A4
     // ----------------------------------------------------
     function updateScale() {
-        const container = document.getElementById('previewContainer');
-        const wrapper = document.getElementById('scale-wrapper');
-        const template = document.getElementById('aqcLetterTemplate');
-        
-        if (!container || !wrapper || !template) return;
-
-        const targetWidth = 794; // Lebar standard A4 (210mm) dalam pixel
-        const padding = 40; // Ruang kosong kiri kanan
-        const containerWidth = container.clientWidth;
-
-        if (containerWidth < (targetWidth + padding)) {
-            // Kecilkan saiz kertas
-            const scale = (containerWidth - padding) / targetWidth;
-            wrapper.style.transform = `scale(${scale})`;
-            
-            // KUNCI UTAMA 3: Mesti guna wrapper.offsetHeight, BUKAN template.offsetHeight
-            const actualHeight = wrapper.offsetHeight;
-            const scaledHeight = actualHeight * scale;
-            wrapper.style.marginBottom = `-${actualHeight - scaledHeight}px`;
-        } else {
-            // Skrin besar (Reset ke asal)
-            wrapper.style.transform = 'scale(1)';
-            wrapper.style.marginBottom = '0px';
-        }
+        window.skalaA4(document.getElementById('previewContainer'), document.getElementById('scale-wrapper'), 44);
     }
-
-    // Jalankan kemas kini skala apabila tingkap di-resize
-    window.addEventListener('resize', updateScale);    
     
 </script>
 
