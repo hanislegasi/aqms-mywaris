@@ -43,7 +43,8 @@ export function tindakanUntuk(d, dibayar) {
   if (s === "SENT" && !d.kurierDiterimaDate) return "Sah terima kurier";
   if (s === "HANDOVER") return "Sah terima dokumen";
   const selepasAkad = ["AKAD", "HANDOVER", "RECEIVED", "COMPLETED"].includes(s);
-  if (selepasAkad && d.pengesahanStatus !== "PAID") {
+  // Rekod lama (aliran Stamping) yang sudah ada tarikh stamping = dianggap selesai
+  if (selepasAkad && d.pengesahanStatus !== "PAID" && !d.stampingDate) {
     if (!d.pengesahanMahkamah) return "Pilih pengesahan mahkamah";
     if (d.pengesahanMahkamah === "YA") return "Bayar pengesahan mahkamah";
   }
