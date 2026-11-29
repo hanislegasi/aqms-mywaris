@@ -522,6 +522,14 @@ import { PRODUK_M, labelStatus, esc, tindakanUntuk, bakiHari, dokumenBoleh, navM
         pautanDokumen: dibayar && !tamat && dokumenBoleh(status) ? p.dokumen : null
       };
     }));
+    // Tindakan terus ke tempat ia dibuat: borang / dokumen / garis masa
+    senarai.forEach(p => {
+      const t = p.tindakan || "";
+      if (t === "Isi & hantar borang" || t.startsWith("Betulkan borang")) p.pautanTindakan = p.pautanBorang || p.page;
+      else if (t === "Perbaharui keahlian") p.pautanTindakan = "renewal.html";
+      else if (t === "Semak & sahkan dokumen") p.pautanTindakan = p.pautanDokumen || p.page;
+      else p.pautanTindakan = p.page;
+    });
 
     const adaProduk = senarai.some(p => p.dibayar);
     const nama = userData.nama || "";
@@ -572,13 +580,18 @@ import { PRODUK_M, labelStatus, esc, tindakanUntuk, bakiHari, dokumenBoleh, navM
       tEl.classList.toggle("hidden", tind.length === 0);
       tEl.classList.toggle("flex", tind.length > 0);
       tEl.innerHTML = `<h2 class="text-xs font-bold tracking-wider text-orange-800">TINDAKAN DIPERLUKAN</h2>` + tind.map(p => `
-        <a href="${p.page}" class="bg-white rounded-xl px-3 py-2.5 flex items-center justify-between gap-3 min-h-[44px]">
+        <a href="${p.pautanTindakan}" data-tkod="${p.kod}" class="bg-white rounded-xl px-3 py-2.5 flex items-center justify-between gap-3 min-h-[44px]">
           <span class="flex flex-col">
             <span class="text-[11px] font-bold text-orange-800">${p.kod} · ${esc(p.nama)}</span>
             <span class="text-[13px] font-semibold text-gray-800">${esc(p.tindakan)}</span>
           </span>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
         </a>`).join("");
+      // Simpan produk tindakan sebagai pilihan supaya nav bawah di halaman seterusnya sepadan
+      tEl.querySelectorAll("a[data-tkod]").forEach(a => a.addEventListener("click", () => {
+        const p = senarai.find(x => x.kod === a.dataset.tkod);
+        if (p) simpanPautanDipilih({ borang: p.pautanBorang, dokumen: p.pautanDokumen });
+      }));
 
       // Kad produk yang dipilih
       const kad = document.getElementById("mKad");
