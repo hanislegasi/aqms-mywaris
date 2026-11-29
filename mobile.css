@@ -2,18 +2,33 @@
    Saiz teks & ruang yang lebih kemas untuk telefon (< 768px).
    Hanya elemen di dalam .m-kemas terjejas. Kandungan dokumen A4
    (#pdfContent) tidak disentuh, supaya PDF & cetakan kekal sama.
+   Desktop (>= 768px) langsung tidak berubah.
    ===================================================================== */
 @media (max-width: 767px) {
-  .m-kemas .text-4xl { font-size: 1.75rem; line-height: 2.15rem; }
-  .m-kemas .text-3xl { font-size: 1.5rem; line-height: 1.9rem; }
-  .m-kemas .text-2xl { font-size: 1.25rem; line-height: 1.7rem; }
-  .m-kemas .text-xl  { font-size: 1.125rem; line-height: 1.55rem; }
-  .m-kemas .text-lg  { font-size: 1rem; line-height: 1.5rem; }
-  .m-kemas .text-\[15px\] { font-size: 14px; }
-  .m-kemas .leading-7 { line-height: 1.6rem; }
-  .m-kemas .leading-8 { line-height: 1.75rem; }
-  .m-kemas .p-8 { padding: 1.25rem; }
-  .m-kemas .p-6 { padding: 1rem; }
-  .m-kemas .py-4 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-  .m-kemas .px-8 { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .m-kemas, body.m-kemas { font-size: 14px !important; } /* atasi style.css (16px !important) */
+
+  /* Tajuk */
+  .m-kemas .text-6xl:not(#pdfContent *) { font-size: 2rem; line-height: 2.4rem; }
+  .m-kemas .text-5xl:not(#pdfContent *) { font-size: 1.85rem; line-height: 2.2rem; }
+  .m-kemas .text-4xl:not(#pdfContent *) { font-size: 1.6rem; line-height: 2rem; }
+  .m-kemas .text-3xl:not(#pdfContent *) { font-size: 1.4rem; line-height: 1.8rem; }
+  .m-kemas .text-2xl:not(#pdfContent *) { font-size: 1.2rem; line-height: 1.6rem; }
+  .m-kemas .text-xl:not(#pdfContent *)  { font-size: 1.05rem; line-height: 1.45rem; }
+  .m-kemas .text-lg:not(#pdfContent *)  { font-size: 15px; line-height: 1.4rem; }
+
+  /* Teks biasa (seragam dengan dashboard telefon) */
+  .m-kemas .text-base:not(#pdfContent *) { font-size: 14px; line-height: 1.35rem; }
+  .m-kemas .text-\[15px\]:not(#pdfContent *) { font-size: 14px; }
+  .m-kemas .text-sm:not(#pdfContent *) { font-size: 13px; line-height: 1.2rem; }
+  .m-kemas .leading-7:not(#pdfContent *) { line-height: 1.55rem; }
+  .m-kemas .leading-8:not(#pdfContent *) { line-height: 1.7rem; }
+
+  /* Ruang */
+  .m-kemas .p-8:not(#pdfContent *) { padding: 1.25rem; }
+  .m-kemas .p-6:not(#pdfContent *) { padding: 1rem; }
+  .m-kemas .p-5:not(#pdfContent *) { padding: 0.9rem; }
+  .m-kemas .py-4:not(#pdfContent *) { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  .m-kemas .py-3:not(#pdfContent *) { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+  .m-kemas .px-8:not(#pdfContent *) { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .m-kemas .px-6:not(#pdfContent *) { padding-left: 1rem; padding-right: 1rem; }
 }

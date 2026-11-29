@@ -61,18 +61,20 @@ function binaTerapung() {
     <button type="button" class="pasang-tutup" aria-label="Tutup">&times;</button>`;
   const gaya = document.createElement("style");
   gaya.textContent = `
-    #pasangTerapung{position:fixed;right:14px;z-index:60;display:flex;align-items:center;gap:6px;animation:pasangMasuk .35s ease-out}
+    #pasangTerapung{position:fixed;left:50%;transform:translateX(-50%);width:min(calc(100vw - 28px),400px);z-index:60;
+      display:flex;align-items:center;gap:4px;background:#153638;border:1px solid rgba(228,193,157,.45);border-radius:999px;
+      padding:6px 6px 6px 6px;box-shadow:0 10px 25px rgba(0,0,0,.28);animation:pasangMasuk .35s ease-out;box-sizing:border-box}
     #pasangTerapung.hidden{display:none}
     @media (min-width:768px){#pasangTerapung{display:none !important}}
-    #pasangTerapung .pasang-pil{display:flex;align-items:center;gap:10px;border:1px solid rgba(228,193,157,.45);background:#153638;color:#fff;
-      padding:7px 16px 7px 7px;border-radius:999px;box-shadow:0 10px 25px rgba(0,0,0,.28);cursor:pointer;font-family:inherit;text-align:left;min-height:48px}
+    #pasangTerapung .pasang-pil{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#fff;
+      padding:0;cursor:pointer;font-family:inherit;text-align:left;min-height:40px}
     #pasangTerapung .pasang-ikon{width:34px;height:34px;border-radius:999px;overflow:hidden;background:#07363c;display:flex;align-items:center;justify-content:center;flex-shrink:0}
     #pasangTerapung .pasang-ikon img{width:34px;height:34px;object-fit:cover}
-    #pasangTerapung .pasang-teks{display:flex;flex-direction:column;line-height:1.2}
-    #pasangTerapung .pasang-teks strong{font-size:13px;color:#e4c19d}
-    #pasangTerapung .pasang-teks small{font-size:10.5px;color:rgba(255,255,255,.8)}
-    #pasangTerapung .pasang-tutup{width:30px;height:30px;border-radius:999px;border:0;background:rgba(21,54,56,.9);color:#fff;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-    @keyframes pasangMasuk{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}`;
+    #pasangTerapung .pasang-teks{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+    #pasangTerapung .pasang-teks strong{font-size:13px;color:#e4c19d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #pasangTerapung .pasang-teks small{font-size:11px;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #pasangTerapung .pasang-tutup{flex-shrink:0;width:32px;height:32px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+    @keyframes pasangMasuk{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}`;
   document.head.appendChild(gaya);
   document.body.appendChild(el);
   el.querySelector(".pasang-tutup").addEventListener("click", () => {

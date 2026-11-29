@@ -285,6 +285,7 @@
 
 <div id="profileModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
     <div class="bg-white rounded-2xl p-6 w-[600px] max-w-[92vw] max-h-[90vh] overflow-y-auto shadow-2xl">
+        <button type="button" id="kembaliProfileM" class="md:hidden mb-3 inline-flex items-center gap-1 text-sm font-semibold text-[#153638]">&larr; Kembali</button>
         <h2 class="text-xl font-bold mb-4 text-[#153638]">Consultant Profile</h2>
         <div id="profileContent" class="text-gray-700 space-y-2">Loading...</div>
         
@@ -874,6 +875,7 @@ onAuthStateChanged(auth, async(user)=>{
     document.getElementById("editProfileBtn")?.addEventListener("click", () => { window.location.href = "consultant-profile-edit.html"; });
     document.getElementById("profileBtn")?.addEventListener("click",()=>{ document.getElementById("profileModal").classList.remove("hidden"); });
     document.getElementById("closeProfile")?.addEventListener("click",()=>{ document.getElementById("profileModal").classList.add("hidden"); });
+    document.getElementById("kembaliProfileM")?.addEventListener("click",()=>{ document.getElementById("profileModal").classList.add("hidden"); });
     document.getElementById("logoutBtn").addEventListener("click", async()=>{ await signOut(auth); window.location.href = "index.html"; });
     document.getElementById("logoutBtnM")?.addEventListener("click", async()=>{ await signOut(auth); window.location.href = "index.html"; });
 
