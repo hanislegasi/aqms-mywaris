@@ -77,44 +77,68 @@ font-family: Inter, sans-serif;
                     <label class="font-medium text-sm text-gray-600 block mb-1">No. Pendaftaran</label>
                     <input id="noSyarikatAmanah" type="text" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all" placeholder="Contoh: 1462142-U">
                 </div>
-                <div>
+                <div class="lg:col-span-2">
                     <label class="font-medium text-sm text-gray-600 block mb-1">No. Telefon</label>
                     <input id="telefonSyarikatAmanah" type="text" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all" placeholder="Contoh: +603 2602 2722">
-                </div>
-                <div>
-                    <label class="font-medium text-sm text-gray-600 block mb-1">Caj Pelantikan (RM)</label>
-                    <input id="cajRTB" type="number" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all text-red-600 font-bold bg-red-50" placeholder="Contoh: 100">
                 </div>
                 <div class="md:col-span-2 lg:col-span-5">
                     <label class="font-medium text-sm text-gray-600 block mb-1">Alamat Penuh</label>
                     <input id="alamatSyarikatAmanah" type="text" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all" placeholder="Alamat lengkap ibu pejabat">
                 </div>
             </div>
+            <div class="grid md:grid-cols-3 gap-5 mt-5 pt-5 border-t">
+                <div>
+                    <label class="font-medium text-sm text-gray-600 block mb-1">Harga Lantikan kepada Pelanggan (RM)</label>
+                    <input id="cajRTB" type="number" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all text-red-600 font-bold bg-red-50" placeholder="Contoh: 300">
+                    <p class="text-xs text-gray-400 mt-1">Pelanggan bayar kepada AQMS (Billplz).</p>
+                </div>
+                <div>
+                    <label class="font-medium text-sm text-gray-600 block mb-1">Kos Dibayar kepada Syarikat Amanah (RM)</label>
+                    <input id="trusteeCost" type="number" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all" placeholder="Contoh: 200">
+                    <p class="text-xs text-gray-400 mt-1">Akaun 2170 Trustee Fee Payable.</p>
+                </div>
+                <div>
+                    <label class="font-medium text-sm text-gray-600 block mb-1">Margin AQMS</label>
+                    <div id="marginTrustee" class="rounded-xl p-3 bg-gray-50 border border-gray-200 font-bold text-[#153638]">-</div>
+                    <p class="text-xs text-gray-400 mt-1">Akaun 4140 Profesional Fee (Trustee). Komisen dikira daripada margin ini.</p>
+                </div>
+            </div>
         </div>
 
         <!-- ================= PENGESAHAN MAHKAMAH ================= -->
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
-            <h2 class="text-xl font-bold mb-5 text-[#153638] border-b pb-3">Pengesahan Mahkamah &amp; Trustee RTB</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <h2 class="text-xl font-bold mb-5 text-[#153638] border-b pb-3">Pengesahan Mahkamah</h2>
+            <div class="grid md:grid-cols-3 gap-5">
                 <div>
-                    <label class="font-medium text-sm text-gray-600 block mb-1">Yuran Pengesahan Mahkamah (RM)</label>
-                    <input id="courtValidationFee" type="number" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all text-red-600 font-bold bg-red-50" placeholder="Contoh: 5000">
+                    <label class="font-medium text-sm text-gray-600 block mb-1">Yuran kepada Pelanggan (RM)</label>
+                    <input id="courtValidationFee" type="number" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all text-red-600 font-bold bg-red-50" placeholder="Contoh: 500">
                     <p class="text-xs text-gray-400 mt-1">Harga sama untuk semua produk.</p>
                 </div>
                 <div>
-                    <label class="font-medium text-sm text-gray-600 block mb-1">Kos Peguam (RM)</label>
+                    <label class="font-medium text-sm text-gray-600 block mb-1">Kos Dibayar kepada Peguam (RM)</label>
                     <input id="courtValidationCost" type="number" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all" placeholder="Contoh: 400">
-                    <p class="text-xs text-gray-400 mt-1">Dibayar kepada peguam. Akaun 2171 Legal Fee Payable. Baki = margin (4150).</p>
+                    <p class="text-xs text-gray-400 mt-1">Akaun 2171 Legal Fee Payable.</p>
                 </div>
                 <div>
-                    <label class="font-medium text-sm text-gray-600 block mb-1">Kos Trustee RTB (RM)</label>
-                    <input id="trusteeCost" type="number" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all" placeholder="Contoh: 200">
-                    <p class="text-xs text-gray-400 mt-1">Dibayar kepada syarikat amanah. Akaun 2170 Trustee Fee Payable. Baki Caj RTB = margin (4140).</p>
+                    <label class="font-medium text-sm text-gray-600 block mb-1">Margin AQMS</label>
+                    <div id="marginPengesahan" class="rounded-xl p-3 bg-gray-50 border border-gray-200 font-bold text-[#153638]">-</div>
+                    <p class="text-xs text-gray-400 mt-1">Akaun 4150 Profesional Fee (Legal). Komisen dikira daripada margin ini.</p>
                 </div>
+            </div>
+        </div>
+
+        <!-- ================= KOMISEN PERKHIDMATAN ================= -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
+            <h2 class="text-xl font-bold mb-5 text-[#153638] border-b pb-3">Komisen Perkhidmatan (Pengesahan Mahkamah &amp; Trustee)</h2>
+            <div class="grid md:grid-cols-3 gap-5">
                 <div>
                     <label class="font-medium text-sm text-gray-600 block mb-1">Komisen AQC/AQP daripada Margin (%)</label>
                     <input id="komisenPerkhidmatanRate" type="number" class="w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#153638] outline-none transition-all" placeholder="Contoh: 40">
-                    <p class="text-xs text-gray-400 mt-1">Untuk Pengesahan Mahkamah &amp; Trustee RTB. Dibayar bila AQM sah terima dokumen.</p>
+                    <p class="text-xs text-gray-400 mt-1">Dibayar terus kepada AQC/AQP bila AQM sah terima dokumen. Tiada override.</p>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="font-medium text-sm text-gray-600 block mb-1">Anggaran Komisen Sekes</label>
+                    <div id="anggaranKomisen" class="rounded-xl p-3 bg-gray-50 border border-gray-200 text-sm text-gray-700">-</div>
                 </div>
             </div>
         </div>
@@ -689,6 +713,27 @@ font-family: Inter, sans-serif;
         const el = (id) => document.getElementById(id);
         const getVal = (id) => el(id) ? (Number(el(id).value) || 0) : 0;
 
+        // Margin & anggaran komisen perkhidmatan (paparan sahaja)
+        function kiraMarginPerkhidmatan() {
+            const n = id => Number(el(id)?.value) || 0;
+            const rm = v => "RM" + v.toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const mP = Math.max(0, n("courtValidationFee") - n("courtValidationCost"));
+            const mT = Math.max(0, n("cajRTB") - n("trusteeCost"));
+            const kadar = n("komisenPerkhidmatanRate");
+            const tulis = (id, m, harga, kos) => {
+                const d = el(id); if (!d) return;
+                d.textContent = kos > harga ? "Kos melebihi harga! Margin RM0.00" : rm(m);
+                d.classList.toggle("text-red-600", kos > harga);
+            };
+            tulis("marginPengesahan", mP, n("courtValidationFee"), n("courtValidationCost"));
+            tulis("marginTrustee", mT, n("cajRTB"), n("trusteeCost"));
+            const a = el("anggaranKomisen");
+            if (a) a.innerHTML = `Pengesahan Mahkamah: <b>${rm(mP * kadar / 100)}</b> (AQMS ${rm(mP - mP * kadar / 100)})`
+                + ` &nbsp;•&nbsp; Trustee RTB: <b>${rm(mT * kadar / 100)}</b> (AQMS ${rm(mT - mT * kadar / 100)})`;
+        }
+        ["courtValidationFee", "courtValidationCost", "cajRTB", "trusteeCost", "komisenPerkhidmatanRate"]
+            .forEach(id => el(id)?.addEventListener("input", kiraMarginPerkhidmatan));
+
         // ================= DEFAULT SETTINGS =================
         const defaultCompanySettings = {
             companyName: "AL-QAWTHAR MAWARIS SYNERGY SDN. BHD.",
@@ -786,6 +831,7 @@ font-family: Inter, sans-serif;
             ["courtValidationCost", "trusteeCost", "komisenPerkhidmatanRate"].forEach(k => {
                 if (el(k) && el(k).value === "") el(k).value = defaultCompensationSettings[k];
             });
+            kiraMarginPerkhidmatan();
 
             checkRevenue();
             calculateSimulation();
