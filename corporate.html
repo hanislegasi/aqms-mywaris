@@ -209,6 +209,7 @@
   <script type="module">
     import { db, auth, storage } from './firebase.js';
     import { pasangImportData } from './import-data.js';
+    import { pratontonPdf } from './pratonton-lampiran.js';
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { doc, setDoc, getDoc, collection, addDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
@@ -929,10 +930,11 @@ if (pilihanWasi1) {
               <button type="button" class="deleteFileBtn bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1 rounded-lg" data-id="${docSnap.id}" data-filename="${data.fileName}">Padam</button>
             </div>
           </div>
-          ${data.fileName.toLowerCase().endsWith(".pdf") ? `<iframe src="${data.fileURL}" class="w-full h-96 rounded-lg border"></iframe>` : `<img src="${data.fileURL}" class="w-full rounded-lg border">`}
+          ${data.fileName.toLowerCase().endsWith(".pdf") ? `<div class="pratontonPdf w-full rounded-lg border bg-white p-4 text-sm text-gray-400" data-url="${data.fileURL}">Memuatkan pratonton...</div>` : `<img src="${data.fileURL}" class="w-full rounded-lg border">`}
         </div>`;
       });
       document.getElementById("fileList").innerHTML = html || `<p class="text-xs text-gray-400">Tiada lampiran dimuat naik.</p>`;
+      pratontonPdf(document.getElementById("fileList"));
     }
 
     document.getElementById("uploadBtn").addEventListener("click", async()=>{

@@ -1182,6 +1182,7 @@ placeholder="Contoh: Salinan Geran Rumah">
 // 1. Tarik 'db', 'auth', dan 'storage' dari fail konfigurasi berpusat
 import { db, auth, storage } from './firebase.js';
     import { pasangImportData } from './import-data.js';
+    import { pratontonPdf } from './pratonton-lampiran.js';
 
 // 2. Tarik fungsi Auth yang berkaitan sahaja (buang getAuth)
 import {
@@ -2610,7 +2611,7 @@ async function loadFiles(){
 
       ${
         data.fileName.toLowerCase().endsWith(".pdf")
-        ? `<iframe src="${data.fileURL}" class="w-full h-96 rounded-lg border"></iframe>`
+        ? `<div class="pratontonPdf w-full rounded-lg border bg-white p-4 text-sm text-gray-400" data-url="${data.fileURL}">Memuatkan pratonton...</div>`
         : `<img src="${data.fileURL}" class="w-full rounded-lg border">`
       }
     </div>
@@ -2618,6 +2619,7 @@ async function loadFiles(){
   });
 
   document.getElementById("fileList").innerHTML = html || `<p class="text-xs text-gray-400">Tiada lampiran dimuat naik.</p>`;
+      pratontonPdf(document.getElementById("fileList"));
 }
 
 // UPLOAD FILE
