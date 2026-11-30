@@ -208,6 +208,7 @@
   <!-- FIREBASE SCRIPT -->
   <script type="module">
     import { db, auth, storage } from './firebase.js';
+    import { pasangImportData } from './import-data.js';
     import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { doc, setDoc, getDoc, collection, addDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
@@ -435,6 +436,7 @@
         return;
       }
       currentUser = user;
+      pasangImportData({ db, uid: user.uid, produk: "corporate_zurri" });
       loadFiles();
 
       try {

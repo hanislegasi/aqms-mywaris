@@ -1159,6 +1159,7 @@ placeholder="Contoh: Salinan Geran Rumah">
 
 // 1. Tarik 'db', 'auth', dan 'storage' dari fail konfigurasi berpusat
 import { db, auth, storage } from './firebase.js';
+    import { pasangImportData } from './import-data.js';
 
 // 2. Tarik fungsi Auth yang berkaitan sahaja (buang getAuth)
 import {
@@ -1229,6 +1230,7 @@ import {
       }
 
       currentUser = user;
+      pasangImportData({ db, uid: user.uid, produk: "wasiat" });
       loadFiles();
 
 const docSnap =
