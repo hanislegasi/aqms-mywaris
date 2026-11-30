@@ -451,7 +451,7 @@ async function loadCustomerDetails(isAQP) {
 
         <div class="bg-white border rounded-xl p-5 flex flex-col h-full">
             <h3 class="font-bold text-green-700">Serah kepada AQM</h3>
-            ${!bolehSerah && !["HANDOVER", "RECEIVED", "COMPLETED"].includes(currentStatus) ? `<p class="text-xs text-gray-500 mt-1">Boleh diserah selepas Akad dan pengesahan mahkamah selesai (atau pelanggan pilih "Tidak").</p>` : ""}
+            ${bolehIsiPeguam ? `<p class="text-xs text-orange-700 mt-1">Pelanggan dah bayar pengesahan. Sila isi tarikh serah peguam di kad Pengesahan Mahkamah dahulu.</p>` : (!bolehSerah && !["HANDOVER", "RECEIVED", "COMPLETED"].includes(currentStatus) ? `<p class="text-xs text-gray-500 mt-1">Boleh diserah selepas Akad dan pengesahan mahkamah selesai (atau pelanggan pilih "Tidak").</p>` : "")}
             <input type="date" id="completeDate" value="${bolehSerah ? "" : esc(currentData.handoverDate || "")}" ${bolehSerah ? "" : "disabled"} class="w-full border rounded-lg p-2 mt-2 mb-3 disabled:bg-gray-100">
             <textarea id="completeRemarks" ${bolehSerah ? "" : "disabled"} class="w-full border rounded-lg p-2 mt-3 mb-3 disabled:bg-gray-100" placeholder="Catatan">${bolehSerah ? "" : esc(currentData.handoverRemarks || "")}</textarea>
             <div class="mt-auto pt-5">
