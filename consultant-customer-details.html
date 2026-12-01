@@ -218,56 +218,33 @@ async function loadCustomerDetails(isAQP) {
 
         // KUMPULKAN SEMUA PRODUK
         const products = [
-            { name:"Wasiat", snap:wasiatSnap, status:wasiatStatus, docRef:wasiatDocRef, preview:"preview-wasiat.html" },
-            { name:"Hibah", snap:hibahSnap, status:hibahStatus, docRef:hibahDocRef, preview:"preview-hibah.html" },
-            { name:"Harta Sepencarian", snap:sepencarianSnap, status:sepencarianStatus, docRef:sepencarianDocRef, preview:"preview-sepencarian.html" },
-            { name:"Mawaris", snap:mawarisSnap, status:mawarisStatus, docRef:mawarisDocRef, preview:"preview-mawaris.html" },
-            { name:"Mawaris Korporat (Premium)", snap:corporateSnap, status:corporateStatus, docRef:corporateDocRef, preview:"preview-corporate.html" },
-            { name:"Mawaris Korporat (Tunggal)", snap:corporateTunggalSnap, status:corporateTunggalStatus, docRef:corporateTunggalDocRef, preview:"preview-corporate-tunggal.html" },
-            { name:"Mawaris Korporat (Kongsi)", snap:corporateKongsiSnap, status:corporateKongsiStatus, docRef:corporateKongsiDocRef, preview:"preview-corporate-kongsi.html" },
-            { name:"Mawaris Korporat (Wakaf Zurri)", snap:corporateZurriSnap, status:corporateZurriStatus, docRef:corporateZurriDocRef, preview:"preview-corporate-zurri.html" }
+            { key:"wasiat", name:"Wasiat", snap:wasiatSnap, status:wasiatStatus, docRef:wasiatDocRef, data:wasiatData, preview:"preview-wasiat.html" },
+            { key:"hibah", name:"Hibah", snap:hibahSnap, status:hibahStatus, docRef:hibahDocRef, data:hibahData, preview:"preview-hibah.html" },
+            { key:"sepencarian", name:"Harta Sepencarian", snap:sepencarianSnap, status:sepencarianStatus, docRef:sepencarianDocRef, data:sepencarianData, preview:"preview-sepencarian.html" },
+            { key:"mawaris", name:"Mawaris", snap:mawarisSnap, status:mawarisStatus, docRef:mawarisDocRef, data:mawarisData, preview:"preview-mawaris.html" },
+            { key:"corporate", name:"Mawaris Korporat (Premium)", snap:corporateSnap, status:corporateStatus, docRef:corporateDocRef, data:corporateData, preview:"preview-corporate.html" },
+            { key:"corporate_tunggal", name:"Mawaris Korporat (Tunggal)", snap:corporateTunggalSnap, status:corporateTunggalStatus, docRef:corporateTunggalDocRef, data:corporateTunggalData, preview:"preview-corporate-tunggal.html" },
+            { key:"corporate_kongsi", name:"Mawaris Korporat (Kongsi)", snap:corporateKongsiSnap, status:corporateKongsiStatus, docRef:corporateKongsiDocRef, data:corporateKongsiData, preview:"preview-corporate-kongsi.html" },
+            { key:"corporate_zurri", name:"Mawaris Korporat (Wakaf Zurri)", snap:corporateZurriSnap, status:corporateZurriStatus, docRef:corporateZurriDocRef, data:corporateZurriData, preview:"preview-corporate-zurri.html" }
         ];
+        const produkAda = products.filter(p => p.snap.exists());
 
-        const activeProduct = products.find(product => product.snap.exists());
-        const currentStatus = activeProduct ? activeProduct.status : "UNDER_REVIEW";
-
-        const currentCollection = activeProduct
-        ? (
-            activeProduct.name === "Wasiat" ? "wasiat"
-            : activeProduct.name === "Hibah" ? "hibah"
-            : activeProduct.name === "Harta Sepencarian" ? "sepencarian"
-            : activeProduct.name === "Mawaris Korporat (Premium)" ? "corporate"
-            : activeProduct.name === "Mawaris Korporat (Tunggal)" ? "corporate_tunggal"
-            : activeProduct.name === "Mawaris Korporat (Kongsi)" ? "corporate_kongsi"
-            : activeProduct.name === "Mawaris Korporat (Wakaf Zurri)" ? "corporate_zurri"
-            : "mawaris"
-        ) : "wasiat";
-
-        const currentData = activeProduct
-        ? (
-            currentCollection === "wasiat" ? wasiatData
-            : currentCollection === "hibah" ? hibahData
-            : currentCollection === "sepencarian" ? sepencarianData
-            : currentCollection === "corporate" ? corporateData
-            : currentCollection === "corporate_tunggal" ? corporateTunggalData
-            : currentCollection === "corporate_kongsi" ? corporateKongsiData
-            : currentCollection === "corporate_zurri" ? corporateZurriData
-            : mawarisData
-        ) : {};
-
-        
-        // Pengesahan Mahkamah: pilihan & bayaran dibuat oleh pelanggan
-        const pmPilihan = currentData.pengesahanMahkamah || "";
-        const pmDibayar = currentData.pengesahanStatus === "PAID";
-        const firmaSemasa = currentData.firmaGuaman || currentData.stampingRef || "";
-        const bolehIsiPeguam = pmDibayar && !currentData.stampingDate;
-        const bolehSerah = currentStatus === "STAMPING"
-            || (pmPilihan === "TIDAK" && !!currentData.akadDate && !["HANDOVER", "RECEIVED", "COMPLETED"].includes(currentStatus));
-        const statusPM = pmPilihan === "TIDAK" ? "Tidak Diperlukan (pilihan pelanggan)"
-            : pmDibayar ? (currentData.stampingDate ? "Telah Dibayar • Diserah kepada peguam" : "Telah Dibayar • Sila serah dokumen kepada peguam")
-            : pmPilihan === "YA" ? "Menunggu bayaran pelanggan"
-            : currentData.stampingDate ? "Rekod lama (Stamping)"
-            : "Menunggu pilihan pelanggan (selepas Akad)";
+        // Keadaan aliran bagi SATU produk (logik sama seperti sebelum ini)
+        function keadaan(p) {
+            const d = p.data, st = p.status;
+            const pmPilihan = d.pengesahanMahkamah || "";
+            const pmDibayar = d.pengesahanStatus === "PAID";
+            const firmaSemasa = d.firmaGuaman || d.stampingRef || "";
+            const bolehIsiPeguam = pmDibayar && !d.stampingDate;
+            const bolehSerah = st === "STAMPING"
+                || (pmPilihan === "TIDAK" && !!d.akadDate && !["HANDOVER", "RECEIVED", "COMPLETED"].includes(st));
+            const statusPM = pmPilihan === "TIDAK" ? "Tidak Diperlukan (pilihan pelanggan)"
+                : pmDibayar ? (d.stampingDate ? "Telah Dibayar • Diserah kepada peguam" : "Telah Dibayar • Sila serah dokumen kepada peguam")
+                : pmPilihan === "YA" ? "Menunggu bayaran pelanggan"
+                : d.stampingDate ? "Rekod lama (Stamping)"
+                : "Menunggu pilihan pelanggan (selepas Akad)";
+            return { d, st, pmPilihan, pmDibayar, firmaSemasa, bolehIsiPeguam, bolehSerah, statusPM };
+        }
 
         const rankStatus = { UNDER_REVIEW: 0, PENDING_APPROVAL: 0, PAID: 0, APPROVED: 1, VERIFIED: 2, PRINTED: 3, SENT: 4, AKAD: 5, STAMPING: 6, HANDOVER: 7, RECEIVED: 8, COMPLETED: 8 };
         const workflowSteps = [
@@ -282,55 +259,95 @@ async function loadCustomerDetails(isAQP) {
         { key:"HANDOVER", label:"Diserah kepada AQM" },
         { key:"COMPLETED", label:"Selesai (AQM Terima)" }
         ];
-        function langkahSelesai(key, r) {
-            if (key === "KURIER") return !!currentData.kurierDiterimaDate || r >= 5;
-            if (key === "STAMPING") return pmPilihan === "TIDAK" || !!currentData.stampingDate;
-            const sasaran = { UNDER_REVIEW: 0, APPROVED: 1, VERIFIED: 2, PRINTED: 3, SENT: 4, AKAD: 5, HANDOVER: 7, COMPLETED: 8 }[key];
-            return r >= sasaran;
-        }
 
-        function renderTimeline(currentStatus){
-            const r = rankStatus[currentStatus] ?? -1;
+        function timelineHtml(k) {
+            const { d, st, pmPilihan, pmDibayar, firmaSemasa } = k;
+            const r = rankStatus[st] ?? -1;
+            const langkahSelesai = (key) => {
+                if (key === "KURIER") return !!d.kurierDiterimaDate || r >= 5;
+                if (key === "STAMPING") return pmPilihan === "TIDAK" || !!d.stampingDate;
+                const sasaran = { UNDER_REVIEW: 0, APPROVED: 1, VERIFIED: 2, PRINTED: 3, SENT: 4, AKAD: 5, HANDOVER: 7, COMPLETED: 8 }[key];
+                return r >= sasaran;
+            };
             const timelineDates = {
                 UNDER_REVIEW: user.memberSince,
-                APPROVED: currentData.approvedAt || "",
-                VERIFIED: currentData.verifiedAt || "",
-                PRINTED: currentData.printedAt || "",
-                SENT: currentData.sentAt || "",
-                KURIER: currentData.kurierDiterimaDate || "",
-                AKAD: currentData.akadDate || "",
-                STAMPING: currentData.stampingDate || "",
-                HANDOVER: currentData.handoverDate || "",
-                COMPLETED: currentData.receivedDate || ""
+                APPROVED: d.approvedAt || "", VERIFIED: d.verifiedAt || "", PRINTED: d.printedAt || "",
+                SENT: d.sentAt || "", KURIER: d.kurierDiterimaDate || "", AKAD: d.akadDate || "",
+                STAMPING: d.stampingDate || "", HANDOVER: d.handoverDate || "", COMPLETED: d.receivedDate || ""
             };
             // Tarikh pertama disimpan sebagai rekod; tarikh baru dipapar di sebelahnya
             const fmtT = (t) => t ? new Date(t).toLocaleDateString("ms-MY") : "-";
-            const tarikhPertama = { HANDOVER: currentData.serahPertamaDate, COMPLETED: currentData.terimaPertamaDate };
-            function tarikhLangkah(key, selesai) {
-                if (tarikhPertama[key]) {
-                    return `${fmtT(tarikhPertama[key])} (pertama) → ${selesai ? fmtT(timelineDates[key]) : "-"} (selepas pengesahan)`;
-                }
-                return fmtT(timelineDates[key]);
-            }
-        
+            const tarikhPertama = { HANDOVER: d.serahPertamaDate, COMPLETED: d.terimaPertamaDate };
+            const tarikhLangkah = (key, selesai) => tarikhPertama[key]
+                ? `${fmtT(tarikhPertama[key])} (pertama) → ${selesai ? fmtT(timelineDates[key]) : "-"} (selepas pengesahan)`
+                : fmtT(timelineDates[key]);
             const catatanLangkah = {
                 STAMPING: pmPilihan === "TIDAK" ? "Tidak Diperlukan"
                     : pmDibayar ? "Telah Dibayar" + (firmaSemasa ? " • " + esc(firmaSemasa) : "")
                     : pmPilihan === "YA" ? "Menunggu Bayaran" : ""
             };
-            document.getElementById("timelineContainer").innerHTML = workflowSteps.map((step,index)=>{
-            const selesai = langkahSelesai(step.key, r);
+            return workflowSteps.map((step, index) => {
+                const selesai = langkahSelesai(step.key);
+                return `
+                <div class="flex items-start gap-3 mb-3">
+                    <div class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs font-bold ${selesai ? "bg-green-600 text-white" : "bg-gray-200 text-gray-500"}">${selesai ? "✓" : index + 1}</div>
+                    <div>
+                        <span class="text-sm ${selesai ? "font-semibold text-green-700" : "text-gray-500"}">${step.label}</span>
+                        <p class="text-xs text-gray-400">${tarikhLangkah(step.key, selesai)}</p>
+                        ${catatanLangkah[step.key] ? `<p class="text-xs text-gray-500">${catatanLangkah[step.key]}</p>` : ""}
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        // Satu baris bagi setiap produk: [produk + garis masa] | Akad | Pengesahan | Serah
+        function barisProduk(p) {
+            const k = keadaan(p), d = k.d, id = p.key;
             return `
-            <div class="flex items-center gap-4 mb-4">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold ${selesai ?"bg-green-600 text-white" :"bg-gray-200 text-gray-500"}">
-                    ${selesai?"✓":index+1}
-                </div>
-                <div>
-                    <span class="${selesai ?"font-semibold text-green-700" :"text-gray-500"}">${step.label}</span>
-                    <p class="text-xs text-gray-400 mt-1">${tarikhLangkah(step.key, selesai)}</p>
-                    ${catatanLangkah[step.key] ? `<p class="text-xs text-gray-500">${catatanLangkah[step.key]}</p>` : ""}
-                </div>
-            </div>`;}).join("");
+        <div class="grid grid-cols-1 xl:grid-cols-4 gap-4">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-5 flex flex-col h-full">
+            <h3 class="font-bold text-green-700 text-lg">${p.name}</h3>
+            <p class="text-sm mt-3">No Dokumen : <strong>${esc(p.docRef)}</strong></p>
+            <p class="text-sm mt-1 mb-4">Status : <strong>${labelStatus(p.status)}</strong></p>
+            <div class="border-t border-green-200 pt-4">${timelineHtml(k)}</div>
+            <div class="mt-auto pt-3">
+                <a href="${p.preview}?uid=${userId}" target="_blank" class="block w-full bg-[#153638] hover:bg-[#1d4a4d] text-white text-center py-3 rounded-xl font-semibold">👁 View Dokumen</a>
+            </div>
+        </div>
+
+        <div class="bg-white border rounded-xl p-5 flex flex-col h-full">
+            <h3 class="font-bold text-blue-700">Selesai Akad</h3>
+            <label>Tarikh</label>
+            <input type="date" id="akadDate-${id}" value="${esc(d.akadDate || "")}" class="w-full border rounded-lg p-2 mt-2 mb-3">
+            <label class="mt-3 block">Masa</label>
+            <input type="time" id="akadTime-${id}" value="${esc(d.akadTime || "")}" class="w-full border rounded-lg p-2 mt-1">
+            <div class="mt-auto pt-5">
+                <button data-tindakan="akad" data-key="${id}" ${d.akadDate ? "disabled" : ""} class="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg disabled:bg-gray-400">Simpan</button>
+            </div>
+        </div>
+
+        <div class="bg-white border rounded-xl p-5 flex flex-col h-full ${k.pmPilihan === "TIDAK" ? "opacity-60 bg-gray-50" : ""}">
+            <h3 class="font-bold text-orange-700">Pengesahan Mahkamah</h3>
+            <p class="text-xs font-semibold mt-1 mb-3 ${k.pmDibayar ? "text-green-700" : "text-gray-500"}">${k.statusPM}</p>
+            <label class="text-sm">Tarikh Serah Peguam</label>
+            <input type="date" id="stampDate-${id}" value="${esc(d.stampingDate || "")}" ${k.bolehIsiPeguam ? "" : "disabled"} class="w-full border rounded-lg p-2 mt-1 mb-3 disabled:bg-gray-100">
+            <label class="text-sm">Nama Firma Guaman</label>
+            <input id="firmaGuaman-${id}" value="${esc(k.firmaSemasa)}" ${k.bolehIsiPeguam ? "" : "disabled"} placeholder="Contoh: Tetuan Ahmad & Rakan" class="w-full border rounded-lg p-2 mt-1 disabled:bg-gray-100">
+            <div class="mt-auto pt-5">
+                <button data-tindakan="stamping" data-key="${id}" ${k.bolehIsiPeguam ? "" : "disabled"} class="w-full mt-4 bg-orange-600 text-white py-2 rounded-lg disabled:bg-gray-400">Simpan</button>
+            </div>
+        </div>
+
+        <div class="bg-white border rounded-xl p-5 flex flex-col h-full">
+            <h3 class="font-bold text-green-700">Serah kepada AQM</h3>
+            ${k.bolehIsiPeguam ? `<p class="text-xs text-orange-700 mt-1">Pelanggan dah bayar pengesahan. Sila isi tarikh serah peguam di kad Pengesahan Mahkamah dahulu.</p>` : (!k.bolehSerah && !["HANDOVER", "RECEIVED", "COMPLETED"].includes(k.st) ? `<p class="text-xs text-gray-500 mt-1">Boleh diserah selepas Akad dan pengesahan mahkamah selesai (atau pelanggan pilih "Tidak").</p>` : "")}
+            <input type="date" id="completeDate-${id}" value="${k.bolehSerah ? "" : esc(d.handoverDate || "")}" ${k.bolehSerah ? "" : "disabled"} class="w-full border rounded-lg p-2 mt-2 mb-3 disabled:bg-gray-100">
+            <textarea id="completeRemarks-${id}" ${k.bolehSerah ? "" : "disabled"} class="w-full border rounded-lg p-2 mt-3 mb-3 disabled:bg-gray-100" placeholder="Catatan">${k.bolehSerah ? "" : esc(d.handoverRemarks || "")}</textarea>
+            <div class="mt-auto pt-5">
+                <button data-tindakan="serah" data-key="${id}" ${k.bolehSerah ? "" : "disabled"} class="w-full mt-4 bg-green-700 text-white py-2 rounded-lg disabled:bg-gray-400">Serah</button>
+            </div>
+        </div>
+        </div>`;
         }
 
         // LOGIK PINTAR: Sembunyikan myIntroducer jika AQP
@@ -367,14 +384,12 @@ async function loadCustomerDetails(isAQP) {
         document.getElementById("customerInfo").innerHTML = `
         <div class="space-y-6">
 
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
-
-        <!-- CUSTOMER PROFILE -->
+<!-- CUSTOMER PROFILE -->
         <div class="bg-white rounded-2xl shadow p-5 h-full flex flex-col">
             <h2 class="text-3xl font-bold text-[#153638]">${user.nama || "-"}</h2>
             <p class="text-gray-500 mb-5">${user.email || "-"}</p>
 
-            <div class="space-y-3 text-sm flex-grow">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3 text-sm flex-grow">
                 <div class="flex justify-between">
                     <span class="text-gray-500">No Ahli</span>
                     <span id="memberNo"></span>
@@ -401,65 +416,10 @@ async function loadCustomerDetails(isAQP) {
             ${myIntroducerHTML}
         </div>
 
-        <!-- TIMELINE -->
-        <div id="timelineCard" class="bg-white rounded-2xl shadow p-5 h-full">
-            <h3 class="font-bold mb-5">Status Timeline</h3>
-            <div id="timelineContainer"></div>
+        <div class="space-y-6">
+        ${produkAda.length ? produkAda.map(barisProduk).join("") : `<div class="bg-white rounded-xl border p-5 text-sm text-gray-500">Pelanggan belum mengisi mana-mana produk.</div>`}
         </div>
 
-        </div> <!-- PENUTUP GRID ATAS -->
-
-        <div class="grid grid-cols-1 xl:grid-cols-4 gap-4">
-
-        ${products.filter(product => product.snap.exists()).map(product => `
-        <div class="bg-green-50 border border-green-200 rounded-xl p-5 flex flex-col h-full">
-            <div>
-                <h3 class="font-bold text-green-700 text-lg">${product.name}</h3>
-                <p class="text-sm mt-4">No Dokumen : <strong>${product.docRef}</strong></p>
-                <p class="text-sm mt-1">Status : <strong>${labelStatus(product.status)}</strong></p>
-            </div>
-            <div class="mt-auto pt-5">
-                <a href="${product.preview}?uid=${userId}" target="_blank" class="block w-full bg-[#153638] hover:bg-[#1d4a4d] text-white text-center py-3 rounded-xl font-semibold">
-                👁 View Dokumen
-                </a>
-            </div>
-        </div>
-        `).join("")}
-
-        <div class="bg-white border rounded-xl p-5 flex flex-col h-full">
-            <h3 class="font-bold text-blue-700">Selesai Akad</h3>
-            <label>Tarikh</label>
-            <input type="date" id="akadDate" value="${currentData.akadDate || ""}" class="w-full border rounded-lg p-2 mt-2 mb-3">
-            <label class="mt-3 block">Masa</label>
-            <input type="time" id="akadTime" value="${currentData.akadTime || ""}" class="w-full border rounded-lg p-2 mt-1">
-            <div class="mt-auto pt-5">
-                <button id="saveAkad" ${currentData.akadDate ? "disabled" : ""} class="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg disabled:bg-gray-400">Simpan</button>
-            </div>
-        </div>
-
-        <div class="bg-white border rounded-xl p-5 flex flex-col h-full ${pmPilihan === "TIDAK" ? "opacity-60 bg-gray-50" : ""}">
-            <h3 class="font-bold text-orange-700">Pengesahan Mahkamah</h3>
-            <p class="text-xs font-semibold mt-1 mb-3 ${pmDibayar ? "text-green-700" : "text-gray-500"}">${statusPM}</p>
-            <label class="text-sm">Tarikh Serah Peguam</label>
-            <input type="date" id="stampDate" value="${esc(currentData.stampingDate || "")}" ${bolehIsiPeguam ? "" : "disabled"} class="w-full border rounded-lg p-2 mt-1 mb-3 disabled:bg-gray-100">
-            <label class="text-sm">Nama Firma Guaman</label>
-            <input id="firmaGuaman" value="${esc(firmaSemasa)}" ${bolehIsiPeguam ? "" : "disabled"} placeholder="Contoh: Tetuan Ahmad & Rakan" class="w-full border rounded-lg p-2 mt-1 disabled:bg-gray-100">
-            <div class="mt-auto pt-5">
-                <button id="saveStamping" ${bolehIsiPeguam ? "" : "disabled"} class="w-full mt-4 bg-orange-600 text-white py-2 rounded-lg disabled:bg-gray-400">Simpan</button>
-            </div>
-        </div>
-
-        <div class="bg-white border rounded-xl p-5 flex flex-col h-full">
-            <h3 class="font-bold text-green-700">Serah kepada AQM</h3>
-            ${bolehIsiPeguam ? `<p class="text-xs text-orange-700 mt-1">Pelanggan dah bayar pengesahan. Sila isi tarikh serah peguam di kad Pengesahan Mahkamah dahulu.</p>` : (!bolehSerah && !["HANDOVER", "RECEIVED", "COMPLETED"].includes(currentStatus) ? `<p class="text-xs text-gray-500 mt-1">Boleh diserah selepas Akad dan pengesahan mahkamah selesai (atau pelanggan pilih "Tidak").</p>` : "")}
-            <input type="date" id="completeDate" value="${bolehSerah ? "" : esc(currentData.handoverDate || "")}" ${bolehSerah ? "" : "disabled"} class="w-full border rounded-lg p-2 mt-2 mb-3 disabled:bg-gray-100">
-            <textarea id="completeRemarks" ${bolehSerah ? "" : "disabled"} class="w-full border rounded-lg p-2 mt-3 mb-3 disabled:bg-gray-100" placeholder="Catatan">${bolehSerah ? "" : esc(currentData.handoverRemarks || "")}</textarea>
-            <div class="mt-auto pt-5">
-                <button id="saveComplete" ${bolehSerah ? "" : "disabled"} class="w-full mt-4 bg-green-700 text-white py-2 rounded-lg disabled:bg-gray-400">Serah</button>
-            </div>  
-        </div>
-
-        </div>
         </div>
         `;
 
@@ -482,7 +442,6 @@ async function loadCustomerDetails(isAQP) {
             user.corporateZurriPaymentStatus === "paid" 
         ) ? "AHLI AKTIF" : "PROSPEK";
 
-        renderTimeline(currentStatus);
 
         // ==========================================
         // FUNGSI AKTIFKAN MYINTRODUCER (JIKA BUKAN AQP)
@@ -521,83 +480,51 @@ async function loadCustomerDetails(isAQP) {
             }
         }
         
-        document.getElementById("saveAkad").onclick = async()=>{
-            const akadDate = document.getElementById("akadDate").value;
-            const akadTime = document.getElementById("akadTime").value;
+        const dataIkutKey = Object.fromEntries(products.map(p => [p.key, p.data]));
+        document.getElementById("customerInfo").addEventListener("click", async (ev) => {
+            const btn = ev.target.closest("button[data-tindakan]");
+            if (!btn || btn.disabled) return;
+            const key = btn.dataset.key;
+            const currentData = dataIkutKey[key] || {};
+            const ref = doc(db, "users", userId, key, "maklumat");
+            const nilai = (id) => (document.getElementById(`${id}-${key}`)?.value || "");
 
-            if(!akadDate || !akadTime){
-                alert("Sila pilih tarikh dan masa.");
-                return;
+            if (btn.dataset.tindakan === "akad") {
+                const akadDate = nilai("akadDate"), akadTime = nilai("akadTime");
+                if (!akadDate || !akadTime) { alert("Sila pilih tarikh dan masa."); return; }
+                try {
+                    await updateDoc(ref, { akadDate, akadTime, status: "AKAD", akadUpdatedAt: serverTimestamp() });
+                    alert("Tarikh akad berjaya disimpan.");
+                    location.reload();
+                } catch (e) { console.error(e); alert("Gagal menyimpan akad: " + e.message); }
             }
 
-            try {
-                await updateDoc(doc(db,"users",userId,currentCollection,"maklumat"), {
-                    akadDate,
-                    akadTime,
-                    status:"AKAD",
-                    akadUpdatedAt:serverTimestamp()
-                });
-                alert("Tarikh akad berjaya disimpan.");
-                location.reload();
-            } catch (e) {
-                console.error(e);
-                alert("Gagal menyimpan akad: " + e.message);
-            }
-        };
-        
-        document.getElementById("saveStamping").onclick = async()=>{
-            const stampDate = document.getElementById("stampDate").value;
-            const firma = document.getElementById("firmaGuaman").value.trim();
-
-            if(!stampDate || !firma){
-                alert("Sila isi tarikh serah dan nama firma guaman.");
-                return;
+            if (btn.dataset.tindakan === "stamping") {
+                const stampDate = nilai("stampDate"), firma = nilai("firmaGuaman").trim();
+                if (!stampDate || !firma) { alert("Sila isi tarikh serah dan nama firma guaman."); return; }
+                // Dokumen pernah diserah & diterima sebelum ini: simpan tarikh pertama sebagai rekod
+                const rekodPertama = (currentData.handoverDate && !currentData.serahPertamaDate)
+                    ? { serahPertamaDate: currentData.handoverDate, terimaPertamaDate: currentData.receivedDate || "" }
+                    : {};
+                try {
+                    await updateDoc(ref, { stampingDate: stampDate, firmaGuaman: firma, status: "STAMPING",
+                        stampingUpdatedAt: serverTimestamp(), ...rekodPertama });
+                    alert("Penyerahan dokumen kepada peguam berjaya direkodkan.");
+                    location.reload();
+                } catch (e) { console.error(e); alert("Gagal menyimpan: " + e.message); }
             }
 
-            // Dokumen pernah diserah & diterima sebelum ini: simpan tarikh pertama sebagai rekod
-            const rekodPertama = (currentData.handoverDate && !currentData.serahPertamaDate)
-                ? { serahPertamaDate: currentData.handoverDate, terimaPertamaDate: currentData.receivedDate || "" }
-                : {};
-
-            try {
-                await updateDoc(doc(db,"users",userId,currentCollection,"maklumat"), {
-                    stampingDate:stampDate,
-                    firmaGuaman:firma,
-                    status:"STAMPING",
-                    stampingUpdatedAt:serverTimestamp(),
-                    ...rekodPertama
-                });
-                alert("Penyerahan dokumen kepada peguam berjaya direkodkan.");
-                location.reload();
-            } catch (e) {
-                console.error(e);
-                alert("Gagal menyimpan: " + e.message);
+            if (btn.dataset.tindakan === "serah") {
+                const completeDate = nilai("completeDate"), remarks = nilai("completeRemarks");
+                if (!completeDate) { alert("Sila pilih tarikh."); return; }
+                try {
+                    await updateDoc(ref, { handoverDate: completeDate, handoverRemarks: remarks, status: "HANDOVER",
+                        handoverUpdatedAt: serverTimestamp() });
+                    alert("Dokumen telah diserahkan kepada AQM.");
+                    location.reload();
+                } catch (e) { console.error(e); alert("Gagal menyimpan: " + e.message); }
             }
-        };
-
-        document.getElementById("saveComplete").onclick = async()=>{
-            const completeDate = document.getElementById("completeDate").value;
-            const remarks = document.getElementById("completeRemarks").value;
-
-            if(!completeDate){
-                alert("Sila pilih tarikh.");
-                return;
-            }
-
-            try {
-                await updateDoc(doc(db,"users",userId,currentCollection,"maklumat"), {
-                    handoverDate:completeDate,
-                    handoverRemarks:remarks,
-                    status:"HANDOVER",
-                    handoverUpdatedAt:serverTimestamp()
-                });
-                alert("Dokumen telah diserahkan kepada AQM.");
-                location.reload();
-            } catch (e) {
-                console.error(e);
-                alert("Gagal menyimpan: " + e.message);
-            }
-        };
+        });
         
     } 
 }
