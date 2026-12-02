@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mobile.css">
+<script src="esc.js"></script>
 </head>
 
 <body class="m-kemas bg-gray-100 min-h-screen" style="font-family: Inter, sans-serif;">
@@ -269,8 +270,8 @@ onAuthStateChanged(auth, async(user)=>{
             <td class="p-3">${bil++}</td>
             <td class="p-3">${registerDate}</td>
             <td class="p-3">${client.memberNo || "-"}</td>
-            <td class="p-3 font-semibold text-blue-700 underline cursor-pointer" onclick="document.getElementById('${rowId}').classList.toggle('hidden')" title="Klik untuk lihat butiran belian">${client.nama || "-"}</td>
-            <td class="p-3">${client.telefon || "-"}</td>
+            <td class="p-3 font-semibold text-blue-700 underline cursor-pointer" onclick="document.getElementById('${rowId}').classList.toggle('hidden')" title="Klik untuk lihat butiran belian">${esc(client.nama || "-")}</td>
+            <td class="p-3">${esc(client.telefon || "-")}</td>
             <td class="p-3 text-right font-semibold text-green-600">
                 RM${clientSales.toLocaleString("en-US",{ minimumFractionDigits:2, maximumFractionDigits:2 })}
             </td>

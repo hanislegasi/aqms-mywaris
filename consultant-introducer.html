@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
  <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mobile.css">
+<script src="esc.js"></script>
 </head>
 <body class="m-kemas bg-gray-50 min-h-screen" style="font-family: Inter, sans-serif;">
 
@@ -305,7 +306,7 @@
                         const saleAmount = Number(p.earning.saleAmount).toLocaleString('en-MY', { minimumFractionDigits: 2 });
                         
                         earningUI = `
-                            <p class="font-bold text-gray-800">${p.earning.product}</p>
+                            <p class="font-bold text-gray-800">${esc(p.earning.product)}</p>
                             <p class="text-xs text-gray-500 mb-1">Nilai: RM${saleAmount}</p>
                             <p class="font-bold text-indigo-700">Komisen: RM ${rmAmount}</p>
                         `;
@@ -363,14 +364,14 @@
                         <tr class="hover:bg-gray-50/80 transition border-b border-gray-50 last:border-0">
                             <td class="p-4 align-top text-gray-500 whitespace-nowrap">${tarikh}</td>
                             <td class="p-4 align-top">
-                                <p class="font-bold text-gray-800 text-base">${p.namaProspek}</p>
-                                <p class="text-indigo-600 font-semibold mb-1">📞 ${p.telefonProspek}</p>
-                                <p class="text-gray-500 text-xs">💼 ${p.pekerjaanProspek}</p>
-                                ${p.nota ? `<p class="text-gray-400 text-[11px] mt-2 italic border-l-2 border-gray-200 pl-2 line-clamp-2" title="${p.nota}">${p.nota}</p>` : ''}
+                                <p class="font-bold text-gray-800 text-base">${esc(p.namaProspek)}</p>
+                                <p class="text-indigo-600 font-semibold mb-1">📞 ${esc(p.telefonProspek)}</p>
+                                <p class="text-gray-500 text-xs">💼 ${esc(p.pekerjaanProspek)}</p>
+                                ${p.nota ? `<p class="text-gray-400 text-[11px] mt-2 italic border-l-2 border-gray-200 pl-2 line-clamp-2" title="${esc(p.nota)}">${esc(p.nota)}</p>` : ''}
                             </td>
                             <td class="p-4 align-top">
-                                <p class="font-semibold text-gray-800">${p.introducerNama}</p>
-                                <p class="text-gray-500 text-xs mt-1 mb-2">📞 ${p.introducerPhone}</p>
+                                <p class="font-semibold text-gray-800">${esc(p.introducerNama)}</p>
+                                <p class="text-gray-500 text-xs mt-1 mb-2">📞 ${esc(p.introducerPhone)}</p>
                                 <button onclick="copyRegisterLink('${p.introducerUid}', this)" class="bg-[#153638] hover:bg-[#1d4a4d] text-white px-2 py-1.5 rounded text-[10px] font-bold transition shadow-sm inline-flex items-center gap-1 w-max">
                                     🔗 Copy Link AQM
                                 </button>

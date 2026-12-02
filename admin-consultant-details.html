@@ -22,6 +22,7 @@ font-family: Inter, sans-serif;
 }
 </style>
 <link rel="stylesheet" href="style.css">
+<script src="esc.js"></script>
 </head>
 
 <body class="bg-gray-100">
@@ -137,18 +138,18 @@ document.getElementById(
 <div class="bg-white p-6 rounded-2xl border">
 
 <h2 class="text-2xl font-bold mb-4">
-${data.nama}
+${esc(data.nama)}
 </h2>
 
 <p><b>No:</b> ${data.consultantNo}</p>
 
 <p><b>Level:</b> ${data.consultantLevel}</p>
 
-<p><b>Email:</b> ${data.email}</p>
+<p><b>Email:</b> ${esc(data.email)}</p>
 
-<p><b>Telefon:</b> ${data.telefon}</p>
+<p><b>Telefon:</b> ${esc(data.telefon)}</p>
 
-<p><b>Negeri:</b> ${data.state}</p>
+<p><b>Negeri:</b> ${esc(data.state)}</p>
 
 <p>
 <b>Renewal:</b>
@@ -371,7 +372,7 @@ Current Level:
 →
 
 Requested:
-<b>${data.requestedLevel || "-"}</b>
+<b>${esc(data.requestedLevel || "-")}</b>
 
 </p>
 

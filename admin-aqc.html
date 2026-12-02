@@ -12,6 +12,7 @@
         body { font-family: 'Inter', sans-serif; }
     </style>  
     <link rel="stylesheet" href="style.css">
+<script src="esc.js"></script>
 </head>
 
 <body class="bg-gray-50 min-h-screen text-gray-800">
@@ -306,9 +307,9 @@
                         if (u.promotionRequest) {
                             actionHTML = `
                                 <div class="flex flex-col gap-1.5 items-center">
-                                    <span class="text-[11px] font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded-md">Mohon: ${u.requestedLevel}</span>
+                                    <span class="text-[11px] font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded-md">Mohon: ${esc(u.requestedLevel)}</span>
                                     <div class="flex gap-1 mt-1">
-                                        <button onclick="window.approvePromo('${u.id}', '${u.requestedLevel}')" class="bg-green-500 hover:bg-green-600 text-white text-xs px-3 py-1.5 rounded-lg shadow-sm font-semibold transition">Lulus</button>
+                                        <button onclick="window.approvePromo('${u.id}', '${esc(u.requestedLevel)}')" class="bg-green-500 hover:bg-green-600 text-white text-xs px-3 py-1.5 rounded-lg shadow-sm font-semibold transition">Lulus</button>
                                         <button onclick="window.rejectPromo('${u.id}')" class="bg-red-500 hover:bg-red-600 text-white text-xs px-3 py-1.5 rounded-lg shadow-sm font-semibold transition">Tolak</button>
                                     </div>
                                 </div>
@@ -337,8 +338,8 @@
                             <td class="p-4 text-lg font-medium text-gray-600">${isNaN(joinDate) ? "-" : joinDate.toLocaleDateString("ms-MY", { year: 'numeric', month: 'short', day: 'numeric' })}</td>
                             <td class="p-4 text-lg font-bold text-[#153638]">${u.consultantNo || "-"}</td>
                             <td class="p-4">
-                                <div class="text-lg font-bold text-gray-800">${u.nama || "-"}</div>
-                                <div class="text-sm text-gray-500 mt-0.5">${u.telefon || "-"} • ${state}</div>
+                                <div class="text-lg font-bold text-gray-800">${esc(u.nama || "-")}</div>
+                                <div class="text-sm text-gray-500 mt-0.5">${esc(u.telefon || "-")} • ${esc(state)}</div>
                             </td>
                             <td class="p-4 text-lg font-medium text-blue-600">${upline}</td>
                             <td class="p-4 text-lg">

@@ -17,6 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AQMS">
 <script src="/pwa.js" defer></script>
+<script src="esc.js"></script>
 </head>
 <body class="m-kemas bg-gray-50 min-h-screen" style="font-family: Inter, sans-serif;">
 
@@ -303,13 +304,13 @@
                             <tr class="hover:bg-gray-50/80 transition border-b border-gray-50 last:border-0">
                                 <td class="p-4 align-top text-gray-500 whitespace-nowrap">${tarikh}</td>
                                 <td class="p-4 align-top">
-                                    <p class="font-bold text-gray-800 text-base">${item.name}</p>
-                                    <p class="text-indigo-600 font-semibold mb-1">📞 ${item.phone}</p>
+                                    <p class="font-bold text-gray-800 text-base">${esc(item.name)}</p>
+                                    <p class="text-indigo-600 font-semibold mb-1">📞 ${esc(item.phone)}</p>
                                     ${item.job !== "-" ? `<p class="text-gray-500 text-xs">💼 ${item.job}</p>` : ""}
                                 </td>
                                 <td class="p-4 align-top">
                                     ${leadStatusUI}
-                                    ${item.nota ? `<p class="text-gray-400 text-[11px] mt-2 italic border-l-2 border-gray-200 pl-2 line-clamp-2" title="${item.nota}">${item.nota}</p>` : ''}
+                                    ${item.nota ? `<p class="text-gray-400 text-[11px] mt-2 italic border-l-2 border-gray-200 pl-2 line-clamp-2" title="${esc(item.nota)}">${esc(item.nota)}</p>` : ''}
                                 </td>
                                 <td class="p-4 align-top bg-green-50/30">
                                     ${earningUI}

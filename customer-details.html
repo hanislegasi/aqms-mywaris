@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+<script src="esc.js"></script>
 </head>
 
 <body class="bg-gray-100 min-h-screen" style="font-family: Inter, sans-serif;">
@@ -139,7 +140,7 @@ import {
         if (data.deliveryChoice === "existing") {
             return `<div class="mb-4 bg-gray-50 text-gray-700 px-3 py-2 rounded-lg border border-gray-200 text-sm">📮 <b>Pos ke Alamat Asal</b></div>`;
         } else if (data.deliveryChoice === "new") {
-            return `<div class="mb-4 bg-red-50 text-red-700 px-3 py-2 rounded-lg border border-red-200 text-sm">📮 <b>Pos ke Alamat Baru:</b><br><span class="text-gray-800">${data.deliveryAddress || "-"}</span></div>`;
+            return `<div class="mb-4 bg-red-50 text-red-700 px-3 py-2 rounded-lg border border-red-200 text-sm">📮 <b>Pos ke Alamat Baru:</b><br><span class="text-gray-800">${esc(data.deliveryAddress || "-")}</span></div>`;
         } else if (data.deliveryChoice === "consultant") {
             return `<div class="mb-4 bg-blue-50 text-blue-700 px-3 py-2 rounded-lg border border-blue-200 text-sm">🤝 <b>Serahan Tangan (Oleh Perunding)</b></div>`;
         }
@@ -445,8 +446,8 @@ import {
         document.getElementById("customerInfo").innerHTML = `
           <div class="space-y-6">
             <div>
-              <h2 class="text-3xl font-bold text-[#153638]">${user.nama || "-"}</h2>
-              <p class="text-gray-500">${user.email || "-"}</p>
+              <h2 class="text-3xl font-bold text-[#153638]">${esc(user.nama || "-")}</h2>
+              <p class="text-gray-500">${esc(user.email || "-")}</p>
 
               <div class="bg-gray-50 rounded-xl p-5 mt-5">
                 <h3 class="font-bold mb-3">Maklumat Keahlian</h3>
@@ -933,7 +934,7 @@ import {
                 to: emelPenerima,
                 subject: `Makluman Kurier: Dokumen ${jenisDokumen} Anda Sedang Dihantar!`,
                 html: `
-                    <p>Salam sejahtera <strong>${user.nama || "Pelanggan"}</strong>,</p>
+                    <p>Salam sejahtera <strong>${esc(user.nama || "Pelanggan")}</strong>,</p>
                     <p>Dokumen <strong>${jenisDokumen}</strong> anda telah siap diproses dan diserahkan kepada pihak pengurusan kurier hari ini.</p>
                     <div style="background-color: #f8fafc; padding: 15px; border-radius: 8px; margin: 15px 0; border: 1px solid #e2e8f0;">
                         <ul style="margin: 0; padding-left: 20px;">

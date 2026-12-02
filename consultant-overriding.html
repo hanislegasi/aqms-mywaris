@@ -10,6 +10,7 @@
   </style>
   <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mobile.css">
+<script src="esc.js"></script>
 </head>
 
 <body class="m-kemas bg-gray-100">
@@ -351,7 +352,7 @@ import {
             html += `
             <tr class="border-b hover:bg-gray-50 cursor-pointer" onclick="document.getElementById('${rowId}').classList.toggle('hidden')" title="Klik untuk lihat butiran">
                 <td class="p-4">${aqcNo}</td>
-                <td class="p-4 text-blue-700 underline">${data.nama} <span class="text-xs text-gray-400 no-underline">(${items.length})</span></td>
+                <td class="p-4 text-blue-700 underline">${esc(data.nama)} <span class="text-xs text-gray-400 no-underline">(${items.length})</span></td>
                 <td class="p-4">${data.level}</td>
                 <td class="p-4 text-center">RM${(data.sales || 0).toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
                 <td class="p-4 text-center font-bold text-green-600">RM${(data.override || 0).toLocaleString(undefined, {minimumFractionDigits: 2})}</td>
