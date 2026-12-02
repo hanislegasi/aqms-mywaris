@@ -284,25 +284,7 @@ document.getElementById("registerForm").addEventListener("submit", async (e)=>{
 
     await setDoc(doc(db, "users", uid), payloadData);
 
-    if (validIntroducer && introUid) {
-        try {
-            const prosQuery = query(
-                collection(db, "prospects"), 
-                where("introducerUid", "==", introUid),
-                where("telefonProspek", "==", telefon)
-            );
-            const prosSnap = await getDocs(prosQuery);
-
-            if (!prosSnap.empty) {
-                const prosDocId = prosSnap.docs[0].id;
-                await updateDoc(doc(db, "prospects", prosDocId), {
-                    status: "Didaftarkan"
-                });
-            }
-        } catch (err) {
-            console.error("Gagal auto-update status prospek:", err);
-        }
-    }
+    // Status prospek (Didaftarkan) dikemas kini oleh halaman AQC (auto-sync ikut nombor telefon)
 
     alert("Pendaftaran berjaya! Anda akan dibawa ke sistem utama.");
     

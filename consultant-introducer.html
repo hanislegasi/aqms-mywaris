@@ -233,7 +233,7 @@
                 });
 
                 // 3. TARIK DATA LEADS (PROSPEK)
-                const prosSnap = await getDocs(collection(db, "prospects"));
+                const prosSnap = await getDocs(query(collection(db, "prospects"), where("aqcNo", "==", aqcNo)));
                 const prospectsList = [];
                 let countPending = 0, countSuccess = 0, countUnpaid = 0;
 

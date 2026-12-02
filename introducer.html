@@ -354,6 +354,7 @@
                         pekerjaanProspek: document.getElementById("p_kerja").value,
                         nota: "Berminat: " + document.getElementById("p_produk").value,
                         introducerUid: user.uid,
+                        aqcNo: userData.referral || "", // AQC rujukan introducer: hanya AQC ini boleh baca prospek
                         introducerNama: userData.nama, 
                         introducerPhone: userData.telefon,
                         introducerCommPercent: commPercent,
