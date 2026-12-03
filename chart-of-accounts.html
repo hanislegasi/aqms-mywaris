@@ -37,17 +37,7 @@ class="bg-gray-200 px-5 py-3 rounded-xl inline-block mb-5">
 
 </a>
 
-<div class="bg-white p-5 rounded-xl shadow mb-5">
 
-<button
-id="seedBtn"
-class="bg-green-600 text-white px-5 py-3 rounded-xl">
-
-Create Default COA
-
-</button>
-
-</div>
   
 <div class="bg-white p-5 rounded-xl shadow mb-5">
 
@@ -133,66 +123,7 @@ addDoc
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-document
-.getElementById("seedBtn")
-.addEventListener(
-"click",
-async()=>{
 
-const coa = [
-
-{
-code:"1000",
-name:"Bank",
-type:"Asset"
-},
-
-{
-code:"2100",
-name:"Consultant Payable",
-type:"Liability"
-},
-
-{
-code:"4000",
-name:"Sales e-Wasiat",
-type:"Income"
-},
-{
-code:"4100",
-name:"Sales Hibah",
-type:"Income"
-},
-
-{
-code:"5000",
-name:"Consultant Commission",
-type:"Expense"
-},
-
-{
-code:"5100",
-name:"Consultant Override",
-type:"Expense"
-}
-
-];
-
-for(const item of coa){
-
-await addDoc(
-collection(
-db,
-"chartOfAccounts"
-),
-item
-);
-
-}
-
-alert("COA Created");
-
-});
   
 document
 .getElementById("saveBtn")
