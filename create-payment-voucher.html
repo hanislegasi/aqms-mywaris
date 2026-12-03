@@ -148,10 +148,18 @@ coaSnap.forEach((d)=>{
 
 
 
+// Bayaran kepada Syarikat Amanah / peguam: langsaikan hutang 2170 / 2171 (Dr hutang, Cr Bank)
+const AKAUN_HUTANG_PERKHIDMATAN = ["2170", "2171"];
+const hutangHtml = AKAUN_HUTANG_PERKHIDMATAN
+    .filter(k => coaMap[k])
+    .map(k => `<option value="${k}">${k} - ${coaMap[k].name}</option>`)
+    .join("");
+
 document.getElementById(
 "accountCode"
 ).innerHTML =
-coaHtml;
+`<optgroup label="Perbelanjaan">${coaHtml}</optgroup>`
++ (hutangHtml ? `<optgroup label="Bayaran Hutang Perkhidmatan (Trustee / Peguam)">${hutangHtml}</optgroup>` : "");
 
  
 window.createPV = async()=>{
