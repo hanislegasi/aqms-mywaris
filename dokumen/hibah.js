@@ -5,6 +5,7 @@
 // (hibahContent & wasiatContent dimuat oleh hibah-content.js / wasiat-content.js)
 // =====================================================================
 import { doc, getDoc, getDocs, collection, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { tukarLampiranKeJadual, tambahTocJadual, tocJadualLampiran, sembunyiTocKosong } from "./asas.js";
 
 const RANGKA = `
 
@@ -247,7 +248,7 @@ function autoPaginate() {
  * @param o.data    data users/{uid}/hibah/maklumat
  */
 export async function paparDokumenHibah({ db, userId, data }) {
-document.getElementById("pdfContent").innerHTML = RANGKA;
+document.getElementById("pdfContent").innerHTML = tambahTocJadual(RANGKA);
 
 const alamatPenuh = [
         data.alamat1,
@@ -1189,7 +1190,7 @@ data.icWasi2 || "-"
 
 let lampiranHTML = "";
 
-let hurufLampiran = "I".charCodeAt(0);
+let hurufLampiran = "A".charCodeAt(0); // lampiran fail bermula A (jadual guna nombor)
 
 for(const doc of lampiranSnap.docs){
 
@@ -1242,7 +1243,7 @@ object-fit:contain;
 
 }
 
-document.getElementById("sectionWasiat").innerHTML = finalContent;
+document.getElementById("sectionWasiat").innerHTML = tukarLampiranKeJadual(finalContent);
 
 document.getElementById("sectionLampiran").innerHTML = lampiranHTML;
                         
@@ -1491,14 +1492,10 @@ try {
             }
         }
 
-        // Isi kandungan "Lampiran": muka surat pertama yang bertajuk LAMPIRAN
-        const tocLampiran = document.getElementById("tocLampiran");
-        if (tocLampiran && tocLampiran.innerText === "-") {
-            const adaTajukLampiran = Array.from(page.querySelectorAll("h2"))
-                .some(h => h.textContent.trim().toUpperCase().startsWith("LAMPIRAN"));
-            if (adaTajukLampiran) tocLampiran.innerText = pageNum;
-        }
+        // Isi kandungan Jadual & Lampiran (lampiran = fail dimuat naik)
+        tocJadualLampiran(page, pageNum);
     });
+        sembunyiTocKosong();
 
 } catch (e) {
     console.error("Ralat TOC:", e);

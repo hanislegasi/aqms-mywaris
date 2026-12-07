@@ -4,6 +4,7 @@
 // Teks undang-undang & susunan dokumen diubah DI SINI SAHAJA.
 // =====================================================================
 import { doc, getDoc, getDocs, collection, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { tukarLampiranKeJadual, tambahTocJadual, tocJadualLampiran, sembunyiTocKosong } from "./asas.js";
 
 const RANGKA = `
 
@@ -232,7 +233,7 @@ async function lampiranKeImej(file){
  * @param o.data          data users/{uid}/wasiat/maklumat
  */
 export async function paparDokumenWasiat({ db, userId, data }) {
-                        let rangka = RANGKA;
+                        let rangka = tambahTocJadual(RANGKA);
                         document.getElementById("pdfContent").innerHTML = rangka;
 
                         const alamatPenuh = [
@@ -892,7 +893,7 @@ export async function paparDokumenWasiat({ db, userId, data }) {
 
                         // 1. Wujudkan pembolehubah lampiranHTML
                         let lampiranHTML = ""; 
-                        let hurufLampiran = "I".charCodeAt(0);
+                        let hurufLampiran = "A".charCodeAt(0); // lampiran fail bermula A (jadual guna nombor)
                                                 
                         for(const doc of lampiranSnap.docs){
                             const file = doc.data();
@@ -916,7 +917,7 @@ const base64Image = senaraiImej[pg];
 
                                                                        
                         // 4. Masukkan ke dalam DOM
-                        document.getElementById("sectionWasiat").innerHTML = finalContent;
+                        document.getElementById("sectionWasiat").innerHTML = tukarLampiranKeJadual(finalContent);
                         document.getElementById("sectionLampiran").innerHTML = lampiranHTML;
                                                 
                         autoPaginate();
@@ -967,14 +968,10 @@ const base64Image = senaraiImej[pg];
                                     }
                                 }
                                 
-                                // Isi kandungan "Lampiran": muka surat pertama yang bertajuk LAMPIRAN (Lampiran A)
-                                const tocLampiran = document.getElementById("tocLampiran");
-                                if (tocLampiran && tocLampiran.innerText === "-") {
-                                    const adaTajukLampiran = Array.from(page.querySelectorAll("h2"))
-                                        .some(h => h.textContent.trim().toUpperCase().startsWith("LAMPIRAN"));
-                                    if (adaTajukLampiran) tocLampiran.innerText = pageNum;
-                                }
+        // Isi kandungan Jadual & Lampiran (lampiran = fail dimuat naik)
+        tocJadualLampiran(page, pageNum);
                             });
+        sembunyiTocKosong();
 
                         } catch (e) {
                             console.error("Ralat TOC:", e);
