@@ -43,6 +43,7 @@ export function tambahTocJadual(rangka, selepasId = "tocWasiat_pesanan", inden =
 //   Jadual 2 : Senarai Waris
 //   Jadual 3 : Maklumat Pemegang Amanah (jika ada)
 //   Jadual 4 : Penerima Manfaat Wakaf Zurri (dalam dokumen wakaf)
+//              -> jadi Jadual 3 jika tiada Pemegang Amanah (nombor tak melompat)
 //   Lampiran A, B, ... : fail yang dimuat naik
 // ---------------------------------------------------------------------
 
@@ -61,10 +62,10 @@ export function tukarJadualKorporat(html) {
 }
 
 // Dokumen Wakaf Zurri (dalam bahagian mekanisme)
-export function tukarJadualWakafZurri(html) {
+export function tukarJadualWakafZurri(html, nombor = 4) {
     return String(html || "")
-        .replace(/LAMPIRAN\s+A\s*:\s*JADUAL PENERIMA MANFAAT WAKAF ZURRI/g, "JADUAL 4 : PENERIMA MANFAAT WAKAF ZURRI")
-        .replace(/Lampiran A \(Jadual Penerima Manfaat Wakaf Zurri\)/g, "Jadual 4 (Penerima Manfaat Wakaf Zurri)");
+        .replace(/LAMPIRAN\s+A\s*:\s*JADUAL PENERIMA MANFAAT WAKAF ZURRI/g, `JADUAL ${nombor} : PENERIMA MANFAAT WAKAF ZURRI`)
+        .replace(/Lampiran A \(Jadual Penerima Manfaat Wakaf Zurri\)/g, `Jadual ${nombor} (Penerima Manfaat Wakaf Zurri)`);
 }
 
 // Kemas kini isi kandungan Jadual & Lampiran bagi satu muka surat

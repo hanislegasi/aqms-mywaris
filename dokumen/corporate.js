@@ -927,7 +927,7 @@ else if (syarikat.mekanismeAgihan === 'hibah' && typeof hibahContent !== 'undefi
 // senaraiSyarikat + hibahGroupMap di atas -- tak perlu laluan
 // legacy top-level lagi, sebab itu punca dokumen berganda)
 // ==========================================
-document.getElementById("sectionMekanisme").innerHTML = tukarJadualWakafZurri(mekanismeHTML);
+document.getElementById("sectionMekanisme").innerHTML = tukarJadualWakafZurri(mekanismeHTML, adaPemegangAmanah ? 4 : 3) // nombor bersambung, tiada lompatan;
 
                         // ==========================================
                         // 2.5 GENERATE SURAT IKATAN AMANAH (TRUST DEED)

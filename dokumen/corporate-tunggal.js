@@ -752,7 +752,7 @@ if(senaraiSyarikat.length > 0) {
 // ==========================================
 // 2. RENDER MEKANISME KORPORAT
 // ==========================================
-document.getElementById("sectionMekanisme").innerHTML = tukarJadualWakafZurri(mekanismeHTML);
+document.getElementById("sectionMekanisme").innerHTML = tukarJadualWakafZurri(mekanismeHTML, adaPemegangAmanah ? 4 : 3) // nombor bersambung, tiada lompatan;
 
                         // ==========================================
                         // 2.5 GENERATE SURAT IKATAN AMANAH (TRUST DEED)
