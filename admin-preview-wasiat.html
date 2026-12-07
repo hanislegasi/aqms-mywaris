@@ -318,7 +318,7 @@ import { paparDokumenWasiat } from './dokumen/wasiat.js';
                     if (docSnap.exists()) {
                         const data = docSnap.data();
 
-                        await paparDokumenWasiat({ db, userId, data, lampiranAsing: true });
+                        await paparDokumenWasiat({ db, userId, data });
 
                         // ========================================================
                         // DITIRU DARI HIBAH: KIRA SEMULA SKALA SELEPAS PDF SIAP!

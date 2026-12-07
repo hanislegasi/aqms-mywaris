@@ -123,6 +123,7 @@ const RANGKA = `
                 <div id="sectionLampiran"></div>
                 
             `;
+// (isi kandungan Lampiran kini sentiasa dipaparkan)
 const TOC_LAMPIRAN = `<div class="flex items-end w-full">
                             <span class="font-semibold uppercase tracking-wide whitespace-nowrap">Lampiran</span>
                             <div class="flex-grow border-b-[3px] border-dotted border-[#153638]/40 mx-4 relative top-[-6px]"></div>
@@ -229,11 +230,9 @@ async function lampiranKeImej(file){
  * @param o.db            Firestore
  * @param o.userId        uid pelanggan
  * @param o.data          data users/{uid}/wasiat/maklumat
- * @param o.lampiranAsing true = lampiran dalam bahagian sendiri + entri "Lampiran" dalam isi kandungan
  */
-export async function paparDokumenWasiat({ db, userId, data, lampiranAsing = false }) {
+export async function paparDokumenWasiat({ db, userId, data }) {
                         let rangka = RANGKA;
-                        if (!lampiranAsing) rangka = rangka.replace(TOC_LAMPIRAN, "").replace(SEKSYEN_LAMPIRAN, "");
                         document.getElementById("pdfContent").innerHTML = rangka;
 
                         const alamatPenuh = [
@@ -903,7 +902,7 @@ const base64Image = senaraiImej[pg];
                             
                             // 2. Tukar finalContent kepada lampiranHTML dan tambah 'dynamic-page'
                             lampiranHTML += `
-                            <div class="a4-page p-[18mm]${lampiranAsing ? " dynamic-page" : ""}">
+                            <div class="a4-page p-[18mm]">
                                 <h2 style="font-family:'Times New Roman', serif; font-size:28px; font-weight:400; margin-top:30px; margin-bottom:20px; color:#153638; text-transform:uppercase;">
                                     LAMPIRAN ${String.fromCharCode(hurufLampiran)} : ${(file.namaLampiran || file.fileName).toUpperCase()}${pg > 0 ? " (SAMBUNGAN)" : ""}
                                 </h2>
@@ -917,12 +916,8 @@ const base64Image = senaraiImej[pg];
 
                                                                        
                         // 4. Masukkan ke dalam DOM
-                        if (lampiranAsing) {
-                            document.getElementById("sectionWasiat").innerHTML = finalContent;
-                            document.getElementById("sectionLampiran").innerHTML = lampiranHTML;
-                        } else {
-                            document.getElementById("sectionWasiat").innerHTML = finalContent + lampiranHTML;
-                        }
+                        document.getElementById("sectionWasiat").innerHTML = finalContent;
+                        document.getElementById("sectionLampiran").innerHTML = lampiranHTML;
                                                 
                         autoPaginate();
                           
@@ -972,12 +967,12 @@ const base64Image = senaraiImej[pg];
                                     }
                                 }
                                 
-                                // LOGIK BARU UNTUK KESAN MUKA SURAT LAMPIRAN
-                                if (page.closest("#sectionLampiran")) {
-                                    const tocLampiran = document.getElementById("tocLampiran");
-                                    if (tocLampiran && tocLampiran.innerText === "-") {
-                                        tocLampiran.innerText = pageNum;
-                                    }
+                                // Isi kandungan "Lampiran": muka surat pertama yang bertajuk LAMPIRAN (Lampiran A)
+                                const tocLampiran = document.getElementById("tocLampiran");
+                                if (tocLampiran && tocLampiran.innerText === "-") {
+                                    const adaTajukLampiran = Array.from(page.querySelectorAll("h2"))
+                                        .some(h => h.textContent.trim().toUpperCase().startsWith("LAMPIRAN"));
+                                    if (adaTajukLampiran) tocLampiran.innerText = pageNum;
                                 }
                             });
 

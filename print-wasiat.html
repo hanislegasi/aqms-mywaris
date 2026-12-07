@@ -289,7 +289,7 @@ if(loginData?.role === "admin"){
                     if (docSnap.exists()) {
                         const data = docSnap.data();
 
-                        await paparDokumenWasiat({ db, userId, data, lampiranAsing: false });
+                        await paparDokumenWasiat({ db, userId, data });
 
 await document.fonts.ready;
 
