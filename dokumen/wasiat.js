@@ -4,7 +4,7 @@
 // Teks undang-undang & susunan dokumen diubah DI SINI SAHAJA.
 // =====================================================================
 import { doc, getDoc, getDocs, collection, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { tukarLampiranKeJadual, tambahTocJadual, tocJadualLampiran, sembunyiTocKosong } from "./asas.js";
+import { tukarLampiranKeJadual, tambahTocJadual, tocJadualLampiran, sembunyiTocKosong, seragamkanJadual } from "./asas.js";
 
 const RANGKA = `
 
@@ -920,6 +920,7 @@ const base64Image = senaraiImej[pg];
                         document.getElementById("sectionWasiat").innerHTML = tukarLampiranKeJadual(finalContent);
                         document.getElementById("sectionLampiran").innerHTML = lampiranHTML;
                                                 
+                        seragamkanJadual(); // gaya tajuk & jadual seragam semua produk
                         autoPaginate();
                           
                         try {

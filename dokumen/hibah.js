@@ -5,7 +5,7 @@
 // (hibahContent & wasiatContent dimuat oleh hibah-content.js / wasiat-content.js)
 // =====================================================================
 import { doc, getDoc, getDocs, collection, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { tukarLampiranKeJadual, tambahTocJadual, tocJadualLampiran, sembunyiTocKosong } from "./asas.js";
+import { tukarLampiranKeJadual, tambahTocJadual, tocJadualLampiran, sembunyiTocKosong, seragamkanJadual } from "./asas.js";
 
 const RANGKA = `
 
@@ -1396,6 +1396,7 @@ Object.values(groupedHibah).forEach((item, index) => {
 
 document.getElementById("sectionHibah").innerHTML = hibahHTML;            
 
+seragamkanJadual(); // gaya tajuk & jadual seragam semua produk
 autoPaginate();
                         
 try {

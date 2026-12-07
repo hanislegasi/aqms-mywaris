@@ -5,7 +5,7 @@
 // Templat (wasiat-corporate-content.js dll.) dimuatkan oleh halaman.
 // =====================================================================
 import { doc, getDoc, getDocs, collection, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { tambahTocJadual, tocJadualLampiran, sembunyiTocKosong, tajukPemegangAmanahKorporat, tukarJadualKorporat, tukarJadualWakafZurri } from "./asas.js";
+import { tambahTocJadual, tocJadualLampiran, sembunyiTocKosong, tajukPemegangAmanahKorporat, tukarJadualKorporat, tukarJadualWakafZurri, seragamkanJadual } from "./asas.js";
 
 const RANGKA = `
 
@@ -1008,7 +1008,7 @@ const base64Image = senaraiImej[pg];
                             lampiranHTML += `
                             <div class="a4-page p-[18mm]">
                                 <h2 style="font-family:'Times New Roman', serif; font-size:28px; font-weight:400; margin-top:30px; margin-bottom:20px; color:#153638; text-transform:uppercase;">
-                                    LAMPIRAN ${String.fromCharCode(hurufLampiran)}: ${(file.namaLampiran || file.fileName).toUpperCase()}${pg > 0 ? " (SAMBUNGAN)" : ""}
+                                    LAMPIRAN ${String.fromCharCode(hurufLampiran)} : ${(file.namaLampiran || file.fileName).toUpperCase()}${pg > 0 ? " (SAMBUNGAN)" : ""}
                                 </h2>
                                 <img src="${base64Image}" style="display:block; max-width:170mm; max-height:220mm; width:auto; height:auto; margin:20px auto; border:1px solid #ccc; object-fit:contain;">
                                 <div class="pdf-footer"></div>
@@ -1030,6 +1030,7 @@ const base64Image = senaraiImej[pg];
                         });
 
                         // Lepas bersihkan kertas kosong, baru kita benarkan sistem susun dokumen
+                        seragamkanJadual(); // gaya tajuk & jadual seragam semua produk
                         autoPaginate();
                         
                        // ==========================================

@@ -91,3 +91,57 @@ export function sembunyiTocKosong() {
         }
     });
 }
+
+// ---------------------------------------------------------------------
+// GAYA SERAGAM: semua tajuk Jadual/Lampiran & jadual (table) dalamnya.
+// Ubah saiz di sini sahaja -> berkuat kuasa untuk SEMUA produk.
+// Dipanggil sebelum autoPaginate() supaya susun muka surat ikut saiz baru.
+// ---------------------------------------------------------------------
+const GAYA_JADUAL = `
+#pdfContent h2.tajuk-jadual {
+    font-family: 'Times New Roman', serif !important;
+    font-size: 28px !important;
+    font-weight: 400 !important;
+    text-align: left !important;
+    text-transform: uppercase !important;
+    color: #153638 !important;
+    margin: 30px 0 20px 0 !important;
+    line-height: 1.3 !important;
+}
+#pdfContent table.jadual-seragam {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-family: 'Times New Roman', serif !important;
+    font-size: 14px !important;
+}
+#pdfContent table.jadual-seragam th,
+#pdfContent table.jadual-seragam td {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    padding: 8px !important;
+    border: 1px solid #000 !important;
+    color: #222 !important;
+}
+#pdfContent table.jadual-seragam th {
+    font-weight: 700 !important;
+    text-align: center !important;
+    background-color: #f9fafb !important;
+}
+`;
+
+const TAJUK_JADUAL = /^(JADUAL\s+\d+\s*:|LAMPIRAN\s+[A-Z]\s*:)/i;
+
+export function seragamkanJadual() {
+    if (!document.getElementById("gayaJadualSeragam")) {
+        const s = document.createElement("style");
+        s.id = "gayaJadualSeragam";
+        s.textContent = GAYA_JADUAL;
+        document.head.appendChild(s);
+    }
+    document.querySelectorAll("#pdfContent .a4-page").forEach(page => {
+        const tajuk = Array.from(page.querySelectorAll("h2")).filter(h => TAJUK_JADUAL.test(h.textContent.trim()));
+        if (!tajuk.length) return;
+        tajuk.forEach(h => h.classList.add("tajuk-jadual"));
+        page.querySelectorAll("table").forEach(t => t.classList.add("jadual-seragam"));
+    });
+}

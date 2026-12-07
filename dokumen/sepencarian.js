@@ -4,7 +4,7 @@
 // Teks undang-undang & susunan dokumen diubah DI SINI SAHAJA.
 // =====================================================================
 import { doc, getDoc, getDocs, collection, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { tukarLampiranKeJadual, tambahTocJadual, tocJadualLampiran, sembunyiTocKosong } from "./asas.js";
+import { tukarLampiranKeJadual, tambahTocJadual, tocJadualLampiran, sembunyiTocKosong, seragamkanJadual } from "./asas.js";
 
 const RANGKA = `
 
@@ -1381,6 +1381,7 @@ document.getElementById("sectionWasiat").innerHTML = tukarLampiranKeJadual(final
 document.getElementById("sectionLampiran").innerHTML = lampiranHTML;                        
 document.getElementById("sectionSepencarian").innerHTML = sepencarianHTML;
 
+seragamkanJadual(); // gaya tajuk & jadual seragam semua produk
 autoPaginate();
                         
 try {
