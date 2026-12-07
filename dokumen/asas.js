@@ -28,11 +28,43 @@ export const TOC_JADUAL = `
                                 </div>`;
 
 // Masukkan baris "• Jadual" selepas baris Pesanan dalam rangka dokumen
-export function tambahTocJadual(rangka) {
-    const i = rangka.indexOf('id="tocWasiat_pesanan"');
+// (korporat: selepas baris "Dokumen Wasiat Korporat", id tocWasiat, diinden)
+export function tambahTocJadual(rangka, selepasId = "tocWasiat_pesanan", inden = false) {
+    const i = rangka.indexOf(`id="${selepasId}"`);
     if (i < 0 || rangka.includes('tocWasiat_jadual')) return rangka;
-    const tutup = rangka.indexOf("</div>", i) + "</div>".length; // tutup baris Pesanan
-    return rangka.slice(0, tutup) + TOC_JADUAL + rangka.slice(tutup);
+    const tutup = rangka.indexOf("</div>", i) + "</div>".length; // tutup baris tersebut
+    const baris = inden ? `\n                            <div class="pl-6">${TOC_JADUAL}\n                            </div>` : TOC_JADUAL;
+    return rangka.slice(0, tutup) + baris + rangka.slice(tutup);
+}
+
+// ---------------------------------------------------------------------
+// KORPORAT (Premium, Tunggal, Kongsi, Zurri)
+//   Jadual 1 : Maklumat Syarikat & Saham
+//   Jadual 2 : Senarai Waris
+//   Jadual 3 : Maklumat Pemegang Amanah (jika ada)
+//   Jadual 4 : Penerima Manfaat Wakaf Zurri (dalam dokumen wakaf)
+//   Lampiran A, B, ... : fail yang dimuat naik
+// ---------------------------------------------------------------------
+
+// Templat wasiat korporat: isi tajuk kosong halaman Pemegang Amanah
+export function tajukPemegangAmanahKorporat(templat) {
+    return String(templat || "").replace(
+        /(<h2\b[^>]*>)\s*(<\/h2>\s*\{\{LAMPIRAN_PEMEGANG_AMANAH\}\})/,
+        "$1\nJADUAL 3 : MAKLUMAT PEMEGANG AMANAH\n$2");
+}
+
+// Kandungan wasiat korporat (selepas placeholder diisi)
+export function tukarJadualKorporat(html) {
+    return String(html || "")
+        .replace(/LAMPIRAN\s*:\s*MAKLUMAT SYARIKAT/g, "JADUAL 1 : MAKLUMAT SYARIKAT")
+        .replace(/LAMPIRAN\s+A\s*:\s*SENARAI WARIS/g, "JADUAL 2 : SENARAI WARIS");
+}
+
+// Dokumen Wakaf Zurri (dalam bahagian mekanisme)
+export function tukarJadualWakafZurri(html) {
+    return String(html || "")
+        .replace(/LAMPIRAN\s+A\s*:\s*JADUAL PENERIMA MANFAAT WAKAF ZURRI/g, "JADUAL 4 : PENERIMA MANFAAT WAKAF ZURRI")
+        .replace(/Lampiran A \(Jadual Penerima Manfaat Wakaf Zurri\)/g, "Jadual 4 (Penerima Manfaat Wakaf Zurri)");
 }
 
 // Kemas kini isi kandungan Jadual & Lampiran bagi satu muka surat
