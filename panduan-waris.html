@@ -22,10 +22,36 @@
   details > summary { list-style: none; cursor: pointer; }
   details > summary::-webkit-details-marker { display: none; }
   .semak input:checked + span { text-decoration: line-through; color: #9ca3af; }
-  @media print { .tiada-cetak { display: none !important; } details { display: block; } details > *:not(summary) { display: block !important; } }
+  /* ===== CETAK / SIMPAN PDF ===== */
+  .hanya-cetak { display: none; }
+  @page { size: A4; margin: 14mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { background: #fff !important; }
+    .tiada-cetak { display: none !important; }
+    .hanya-cetak { display: block !important; }
+    /* Kepala berulang setiap muka surat (dalam ruang margin atas) */
+    /* Jalur kepala di atas setiap topik (setiap topik = muka surat baru) */
+    .topik::before { content: "PANDUAN WARIS & WASI   |   AL-QAWTHAR MAWARIS SYNERGY SDN. BHD.";
+      display: block; background: #153638; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .08em;
+      padding: 6px 14px; border-radius: 10px 10px 0 0; }
+    header { border-radius: 14px; }
+    main { padding: 0 !important; max-width: none !important; }
+    /* Semua topik terbuka & setiap topik bermula muka surat baru */
+    details > summary .ikon-buka { display: none !important; }
+    details::details-content { content-visibility: visible !important; display: contents !important; }
+    .topik { break-before: page; box-shadow: none !important; border: 1px solid #e5e7eb; }
+    .topik > summary { border-bottom: 2px solid #153638; margin-bottom: 12px; }
+    /* Jangan potong kotak kecil di tengah */
+    .topik li, .topik .rounded-xl, .kotak-alir, dl > div { break-inside: avoid; }
+    section, .shadow-sm { box-shadow: none !important; }
+    a { text-decoration: none !important; }
+  }
 </style>
 </head>
 <body class="bg-gray-100 text-gray-800">
+
+
 
 <!-- KEPALA -->
 <header class="bg-[#153638] text-white">
@@ -279,6 +305,15 @@
     tanda = {};
     try { localStorage.removeItem(KUNCI); } catch (e) {}
     document.querySelectorAll('input[type=checkbox][data-k]').forEach(cb => cb.checked = false);
+  });
+  // Cetak / PDF: buka semua topik supaya semua maklumat keluar, kemudian pulihkan
+  let keadaanAsal = [];
+  window.addEventListener("beforeprint", () => {
+    keadaanAsal = [...document.querySelectorAll("details")].map(d => d.open);
+    document.querySelectorAll("details").forEach(d => d.open = true);
+  });
+  window.addEventListener("afterprint", () => {
+    document.querySelectorAll("details").forEach((d, i) => d.open = keadaanAsal[i] ?? d.open);
   });
   // Pautan carta alir: buka topik yang dituju
   document.querySelectorAll('a[href^="#t"]').forEach(a => a.addEventListener("click", () => {
