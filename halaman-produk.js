@@ -176,15 +176,6 @@ document.getElementById("halamanProduk").innerHTML = `<div class="bg-[#153638] t
     <div id="produkTimeline" class="h-full"></div>
   </div>
 
-  <!-- PANDUAN WARIS & WASI (bonus untuk keluarga) -->
-  <a href="panduan-waris.html" class="flex items-center gap-4 bg-white border border-emerald-200 hover:border-[#153638] transition rounded-2xl p-4 mb-6 shadow-sm">
-    <span class="w-12 h-12 shrink-0 rounded-xl bg-emerald-50 text-[#153638] flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6 h-6 shrink-0" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z"/></svg></span>
-    <span class="flex-1">
-      <span class="block font-bold text-[#153638]">Panduan Waris & Wasi</span>
-      <span class="block text-sm text-gray-500">Langkah demi langkah urusan pusaka selepas kematian. Kongsikan dengan keluarga anda.</span>
-    </span>
-    <span class="text-gray-400"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5 shrink-0" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></span>
-  </a>
 
   <hr class="my-8 hidden md:block">
 
