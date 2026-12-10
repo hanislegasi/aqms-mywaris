@@ -88,12 +88,14 @@ function isiWasi(d) {
         setNilai("hubunganWasi1", d.hubunganWasi1);
         setNilai("alamatWasi1", d.alamatWasi1);
         setNilai("telefonWasi1", d.telefonWasi1);
+        setNilai("emailWasi1", d.emailWasi1);
     }
     setNilai("namaWasi2", d.namaWasi2);
     setNilai("icWasi2", d.icWasi2);
     setNilai("hubunganWasi2", d.hubunganWasi2);
     setNilai("alamatWasi2", d.alamatWasi2);
     setNilai("telefonWasi2", d.telefonWasi2);
+    setNilai("emailWasi2", d.emailWasi2);
 }
 
 function isiPemegangAmanah(p) {

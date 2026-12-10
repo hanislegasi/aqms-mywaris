@@ -260,6 +260,12 @@ class="w-full border rounded-lg p-3 mb-3"></textarea>
 type="text"
 id="telefonWasi1"
 placeholder="No Telefon"
+class="w-full border rounded-lg p-3 mb-3">
+
+<input
+type="email"
+id="emailWasi1"
+placeholder="Emel (untuk makluman pelantikan wasi)"
 class="w-full border rounded-lg p-3">
 
 <hr class="my-6">
@@ -296,6 +302,12 @@ class="w-full border rounded-lg p-3 mb-3"></textarea>
 type="text"
 id="telefonWasi2"
 placeholder="No Telefon"
+class="w-full border rounded-lg p-3 mb-3">
+
+<input
+type="email"
+id="emailWasi2"
+placeholder="Emel (untuk makluman pelantikan wasi)"
 class="w-full border rounded-lg p-3">
   
 </div>
@@ -1329,6 +1341,8 @@ data.alamatWasi1 || "";
 
 document.getElementById("telefonWasi1").value =
 data.telefonWasi1 || "";
+document.getElementById("emailWasi1").value =
+data.emailWasi1 || "";
 
 document.getElementById("namaWasi2").value =
 data.namaWasi2 || "";
@@ -1344,6 +1358,8 @@ data.alamatWasi2 || "";
 
 document.getElementById("telefonWasi2").value =
 data.telefonWasi2 || "";
+document.getElementById("emailWasi2").value =
+data.emailWasi2 || "";
 
 document.getElementById("pesananWasiat").value =
 data.pesananWasiat || "";
@@ -3346,6 +3362,9 @@ negeri
   telefonWasi1:
   document.getElementById("telefonWasi1").value,
 
+  emailWasi1:
+  document.getElementById("emailWasi1").value.trim(),
+
   namaWasi2:
 document.getElementById("namaWasi2").value,
 
@@ -3360,6 +3379,9 @@ document.getElementById("alamatWasi2").value,
 
 telefonWasi2:
 document.getElementById("telefonWasi2").value,
+
+emailWasi2:
+document.getElementById("emailWasi2").value.trim(),
 
 wasiatSatuPerTiga:
 wasiatSatuPerTiga,  

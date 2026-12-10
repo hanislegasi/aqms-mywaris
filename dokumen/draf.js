@@ -40,10 +40,10 @@ function wasi(d) {
     const rtb = d.pilihanWasi1 === "rtb";
     const w1 = `<p class="text-xs font-bold text-gray-400 mb-2 tracking-wider">WASI PERTAMA${rtb ? " (SYARIKAT AMANAH)" : ""}</p>`
         + baris("Nama", n(d.namaWasi1)) + baris(rtb ? "No Syarikat" : "No IC", n(d.icWasi1))
-        + (rtb ? "" : baris("Hubungan", n(d.hubunganWasi1))) + baris("Telefon", n(d.telefonWasi1)) + baris("Alamat", n(d.alamatWasi1));
+        + (rtb ? "" : baris("Hubungan", n(d.hubunganWasi1))) + baris("Telefon", n(d.telefonWasi1)) + (rtb ? "" : baris("Emel", n(d.emailWasi1))) + baris("Alamat", n(d.alamatWasi1));
     const w2 = `<p class="text-xs font-bold text-gray-400 mb-2 tracking-wider">WASI KEDUA (GANTIAN)</p>`
         + baris("Nama", n(d.namaWasi2)) + baris("No IC", n(d.icWasi2)) + baris("Hubungan", n(d.hubunganWasi2))
-        + baris("Telefon", n(d.telefonWasi2)) + baris("Alamat", n(d.alamatWasi2));
+        + baris("Telefon", n(d.telefonWasi2)) + baris("Emel", n(d.emailWasi2)) + baris("Alamat", n(d.alamatWasi2));
     return `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${kotak(w1)}${kotak(w2)}</div>`;
 }
 

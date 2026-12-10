@@ -230,6 +230,7 @@ document.getElementById("borangKorporat").innerHTML = `
               <input type="text" id="hubunganWasi1" placeholder="Hubungan (Cth: Suami / Isteri / Adik)" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-[#153638] outline-none">
               <textarea id="alamatWasi1" rows="2" placeholder="Alamat Penuh" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-[#153638] outline-none"></textarea>
               <input type="text" id="telefonWasi1" placeholder="No Telefon" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-[#153638] outline-none">
+              <input type="email" id="emailWasi1" placeholder="Emel (untuk makluman pelantikan wasi)" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-[#153638] outline-none">
           </div>
       </div>
 
@@ -243,7 +244,8 @@ document.getElementById("borangKorporat").innerHTML = `
           <input type="text" id="icWasi2" placeholder="No IC" class="w-full border rounded-lg p-3 mb-3">
           <input type="text" id="hubunganWasi2" placeholder="Hubungan" class="w-full border rounded-lg p-3 mb-3">
           <textarea id="alamatWasi2" rows="2" placeholder="Alamat" class="w-full border rounded-lg p-3 mb-3"></textarea>
-          <input type="text" id="telefonWasi2" placeholder="No Telefon" class="w-full border rounded-lg p-3 mb-4">
+          <input type="text" id="telefonWasi2" placeholder="No Telefon" class="w-full border rounded-lg p-3 mb-3">
+          <input type="email" id="emailWasi2" placeholder="Emel (untuk makluman pelantikan wasi)" class="w-full border rounded-lg p-3 mb-4">
       </div>
 
       <!-- SECTION 4: WASIAT 1/3 -->
@@ -761,6 +763,7 @@ let currentUser = null;
             document.getElementById("hubunganWasi1").value = data.hubunganWasi1 || "";
             document.getElementById("alamatWasi1").value = data.alamatWasi1 || "";
             document.getElementById("telefonWasi1").value = data.telefonWasi1 || "";
+            document.getElementById("emailWasi1").value = data.emailWasi1 || "";
         } else if (data.pilihanWasi1 === "rtb") {
             document.getElementById("pilihanWasi1").value = "rtb";
         }
@@ -777,6 +780,7 @@ let currentUser = null;
         document.getElementById("hubunganWasi2").value = data.hubunganWasi2 || "";
         document.getElementById("alamatWasi2").value = data.alamatWasi2 || "";
         document.getElementById("telefonWasi2").value = data.telefonWasi2 || "";
+        document.getElementById("emailWasi2").value = data.emailWasi2 || "";
 
         document.getElementById("pesananWasiat").value = data.pesananWasiat || "";
         
@@ -1200,7 +1204,7 @@ if (pilihanWasi1) {
 
             // 4. Kutip Maklumat Wasi
 const pilihanWasi1Val = document.getElementById("pilihanWasi1").value;
-let finalNamaWasi1, finalIcWasi1, finalHubunganWasi1, finalAlamatWasi1, finalTelefonWasi1;
+let finalNamaWasi1, finalIcWasi1, finalHubunganWasi1, finalAlamatWasi1, finalTelefonWasi1, finalEmailWasi1 = "";
 
 if (pilihanWasi1Val === "rtb") {
     // JIKA PILIH SYARIKAT AMANAH
@@ -1218,6 +1222,7 @@ if (pilihanWasi1Val === "rtb") {
     finalHubunganWasi1 = document.getElementById("hubunganWasi1").value.trim();
     finalAlamatWasi1 = document.getElementById("alamatWasi1").value.trim();
     finalTelefonWasi1 = document.getElementById("telefonWasi1").value.trim();
+    finalEmailWasi1 = document.getElementById("emailWasi1").value.trim();
 }
 
 // Alamat Pewasiat (Kekal sama)
@@ -1243,12 +1248,14 @@ const negeri = document.getElementById("negeri").value.trim();
     hubunganWasi1: finalHubunganWasi1,
     alamatWasi1: finalAlamatWasi1,
     telefonWasi1: finalTelefonWasi1,
+    emailWasi1: finalEmailWasi1, // RTB: kosong (tidak diemel)
                 
                 namaWasi2: document.getElementById("namaWasi2").value,
                 icWasi2: document.getElementById("icWasi2").value,
                 hubunganWasi2: document.getElementById("hubunganWasi2").value,
                 alamatWasi2: document.getElementById("alamatWasi2").value,
                 telefonWasi2: document.getElementById("telefonWasi2").value,
+                emailWasi2: document.getElementById("emailWasi2").value.trim(),
                 
                 wasiatSatuPerTiga: wasiatSatuPerTiga,  
                 pesananWasiat: document.getElementById("pesananWasiat").value,  

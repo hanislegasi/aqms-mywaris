@@ -176,6 +176,16 @@ document.getElementById("halamanProduk").innerHTML = `<div class="bg-[#153638] t
     <div id="produkTimeline" class="h-full"></div>
   </div>
 
+  <!-- PANDUAN WARIS & WASI (bonus untuk keluarga) -->
+  <a href="panduan-waris.html" class="flex items-center gap-4 bg-white border border-emerald-200 hover:border-[#153638] transition rounded-2xl p-4 mb-6 shadow-sm">
+    <span class="w-12 h-12 shrink-0 rounded-xl bg-emerald-50 text-2xl flex items-center justify-center">🧭</span>
+    <span class="flex-1">
+      <span class="block font-bold text-[#153638]">Panduan Waris & Wasi</span>
+      <span class="block text-sm text-gray-500">Langkah demi langkah urusan pusaka selepas kematian. Kongsikan dengan keluarga anda.</span>
+    </span>
+    <span class="text-gray-400 text-xl">›</span>
+  </a>
+
   <hr class="my-8 hidden md:block">
 
   <div class="hidden md:flex justify-end gap-3">
