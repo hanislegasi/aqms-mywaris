@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tukar Emel Pengguna - AQMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style> body { font-family: 'Inter', sans-serif; } </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+
+    <div class="bg-[#153638] text-white px-6 py-4 shadow">
+        <div class="px-5">
+            <h1 class="text-2xl font-bold">Tukar Emel Pengguna</h1>
+            <p class="text-green-200 text-sm mt-1">Kemas kini emel log masuk (Auth + profil) bagi mana-mana akaun</p>
+        </div>
+    </div>
+
+    <div class="max-w-xl mx-auto p-6 mt-6">
+        <a href="admin-settings.html" class="inline-flex items-center gap-2 text-gray-600 hover:text-[#153638] mb-6 font-medium transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            Kembali ke Settings
+        </a>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
+            <div id="tiadaAkses" class="hidden text-center text-red-600 font-semibold">Hanya superadmin boleh guna halaman ini.</div>
+
+            <form id="borang" class="space-y-5 hidden">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Emel lama (semasa)</label>
+                    <input type="email" id="emelLama" required placeholder="contoh@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#153638] outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Emel baru</label>
+                    <input type="email" id="emelBaru" required placeholder="emel.sebenar@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#153638] outline-none">
+                    <p class="text-xs text-gray-500 mt-1">Kod OTP log masuk akan dihantar ke emel baru ini. Kata laluan kekal sama.</p>
+                </div>
+                <div id="mesej" class="hidden p-3 rounded-lg text-sm font-medium"></div>
+                <div class="flex justify-end">
+                    <button type="submit" id="btnTukar" class="bg-[#153638] hover:bg-[#1a4346] text-white px-6 py-3 rounded-xl font-semibold shadow-md transition disabled:opacity-60">Tukar Emel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db, auth } from './firebase.js';
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+
+        const tukarEmel = httpsCallable(getFunctions(undefined, "asia-southeast1"), "tukarEmelPengguna");
+        const el = (id) => document.getElementById(id);
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { location.href = "login.html"; return; }
+            const snap = await getDoc(doc(db, "admins", user.uid));
+            if (snap.exists() && snap.data().role === "superadmin") el("borang").classList.remove("hidden");
+            else el("tiadaAkses").classList.remove("hidden");
+        });
+
+        function mesej(teks, ok) {
+            el("mesej").textContent = teks;
+            el("mesej").className = "p-3 rounded-lg text-sm font-medium " + (ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700");
+        }
+
+        el("borang").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const emelLama = el("emelLama").value.trim();
+            const emelBaru = el("emelBaru").value.trim();
+            if (!confirm(`Tukar emel akaun:\n\n${emelLama}\n→ ${emelBaru}\n\nTeruskan?`)) return;
+            el("btnTukar").disabled = true;
+            try {
+                const r = await tukarEmel({ emelLama, emelBaru });
+                mesej(`Berjaya. Emel ditukar kepada ${emelBaru} (dikemas kini: Auth${r.data.dikemaskini.length ? ", " + r.data.dikemaskini.join(", ") : ""}).`, true);
+                el("emelLama").value = ""; el("emelBaru").value = "";
+            } catch (err) {
+                mesej(err.message || "Gagal menukar emel.", false);
+            }
+            el("btnTukar").disabled = false;
+        });
+    </script>
+</body>
+</html>
