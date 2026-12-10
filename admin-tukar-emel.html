@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tukar Emel Pengguna - AQMS</title>
+    <title>Tukar Emel & Akaun Demo - AQMS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style> body { font-family: 'Inter', sans-serif; } </style>
@@ -13,8 +13,8 @@
 
     <div class="bg-[#153638] text-white px-6 py-4 shadow">
         <div class="px-5">
-            <h1 class="text-2xl font-bold">Tukar Emel Pengguna</h1>
-            <p class="text-green-200 text-sm mt-1">Kemas kini emel log masuk (Auth + profil) bagi mana-mana akaun</p>
+            <h1 class="text-2xl font-bold">Tukar Emel & Akaun Demo</h1>
+            <p class="text-green-200 text-sm mt-1">Kemas kini emel log masuk dan urus akaun demo (tanpa OTP)</p>
         </div>
     </div>
 
@@ -43,6 +43,22 @@
                 </div>
             </form>
         </div>
+
+        <!-- AKAUN DEMO -->
+        <div id="kadDemo" class="hidden bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8 mt-6">
+            <h2 class="text-lg font-bold text-gray-800 mb-1">Akaun Demo</h2>
+            <p class="text-sm text-gray-500 mb-5">Akaun AQM demo boleh log masuk tanpa OTP, untuk AQC tunjuk contoh kepada bakal pelanggan. Hanya akaun AQM dibenarkan. Pastikan akaun demo hanya mengandungi data palsu.</p>
+            <form id="borangDemo" class="space-y-4">
+                <input type="email" id="emelDemo" required placeholder="demo1@alqawthar.my" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#153638] outline-none">
+                <div id="mesejDemo" class="hidden p-3 rounded-lg text-sm font-medium"></div>
+                <div class="flex flex-col sm:flex-row gap-2 sm:justify-end">
+                    <button type="button" id="btnBuangDemo" class="border border-red-600 text-red-600 hover:bg-red-50 px-5 py-2.5 rounded-xl font-semibold transition disabled:opacity-60">Buang Tanda Demo</button>
+                    <button type="submit" id="btnTandaDemo" class="bg-[#153638] hover:bg-[#1a4346] text-white px-5 py-2.5 rounded-xl font-semibold shadow-md transition disabled:opacity-60">Tanda Sebagai Demo</button>
+                </div>
+            </form>
+            <h3 class="text-sm font-bold text-gray-700 mt-6 mb-2">Senarai akaun demo</h3>
+            <ul id="senaraiDemo" class="divide-y divide-gray-100 text-sm border border-gray-100 rounded-xl"><li class="p-3 text-gray-400">Memuatkan...</li></ul>
+        </div>
     </div>
 
     <script type="module">
@@ -52,19 +68,55 @@
         import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 
         const tukarEmel = httpsCallable(getFunctions(undefined, "asia-southeast1"), "tukarEmelPengguna");
+        const urusDemo = httpsCallable(getFunctions(undefined, "asia-southeast1"), "urusAkaunDemo");
         const el = (id) => document.getElementById(id);
+        const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
         onAuthStateChanged(auth, async (user) => {
             if (!user) { location.href = "login.html"; return; }
             const snap = await getDoc(doc(db, "admins", user.uid));
-            if (snap.exists() && snap.data().role === "superadmin") el("borang").classList.remove("hidden");
+            if (snap.exists() && snap.data().role === "superadmin") {
+                el("borang").classList.remove("hidden");
+                el("kadDemo").classList.remove("hidden");
+                muatDemo();
+            }
             else el("tiadaAkses").classList.remove("hidden");
         });
 
-        function mesej(teks, ok) {
-            el("mesej").textContent = teks;
-            el("mesej").className = "p-3 rounded-lg text-sm font-medium " + (ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700");
+        function mesej(teks, ok, id = "mesej") {
+            el(id).textContent = teks;
+            el(id).className = "p-3 rounded-lg text-sm font-medium " + (ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700");
         }
+
+        // ---------- AKAUN DEMO ----------
+        async function muatDemo() {
+            try {
+                const r = await urusDemo({ tindakan: "senarai" });
+                const s = r.data.senarai || [];
+                el("senaraiDemo").innerHTML = s.length
+                    ? s.map((d) => `<li class="p-3 flex justify-between gap-3"><span class="font-medium break-all">${esc(d.emel)}</span><span class="text-gray-500 text-right">${esc(d.nama)}</span></li>`).join("")
+                    : `<li class="p-3 text-gray-400">Tiada akaun demo.</li>`;
+            } catch (e) {
+                el("senaraiDemo").innerHTML = `<li class="p-3 text-red-600">${esc(e.message)}</li>`;
+            }
+        }
+        async function tetapDemo(demo) {
+            const emel = el("emelDemo").value.trim();
+            if (!emel) return mesej("Masukkan emel akaun.", false, "mesejDemo");
+            if (!confirm(`${demo ? "Tanda" : "Buang tanda"} akaun demo:\n\n${emel}\n\nTeruskan?`)) return;
+            el("btnTandaDemo").disabled = el("btnBuangDemo").disabled = true;
+            try {
+                await urusDemo({ tindakan: "tetap", emel, demo });
+                mesej(demo ? `${emel} kini akaun demo (log masuk tanpa OTP).` : `${emel} bukan lagi akaun demo (OTP diperlukan).`, true, "mesejDemo");
+                el("emelDemo").value = "";
+                muatDemo();
+            } catch (err) {
+                mesej(err.message || "Gagal.", false, "mesejDemo");
+            }
+            el("btnTandaDemo").disabled = el("btnBuangDemo").disabled = false;
+        }
+        el("borangDemo").addEventListener("submit", (e) => { e.preventDefault(); tetapDemo(true); });
+        el("btnBuangDemo").addEventListener("click", () => tetapDemo(false));
 
         el("borang").addEventListener("submit", async (e) => {
             e.preventDefault();

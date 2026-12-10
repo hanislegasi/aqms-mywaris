@@ -15,6 +15,7 @@ export const HALAMAN_BEBAS = [
 export async function otpSah(user, paksa = false) {
     if (!OTP_AKTIF || !user) return true;
     const t = await user.getIdTokenResult(paksa);
+    if (t.claims.demo === true) return true; // akaun demo (ditanda superadmin) dikecualikan
     return !!t.claims.otpAuthTime && t.claims.otpAuthTime === t.claims.auth_time;
 }
 
