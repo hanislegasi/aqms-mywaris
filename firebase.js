@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { otpSah, HALAMAN_BEBAS, halamanSemasa } from "./otp.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getStorage } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
@@ -19,3 +20,16 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
+
+// 3. Pengawal 2FA: pengguna yang log masuk tetapi belum sahkan OTP
+//    dihantar ke langkah OTP (login.html?otp=1), kemudian kembali ke halaman ini.
+if (!HALAMAN_BEBAS.includes(halamanSemasa())) {
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) return;
+        try {
+            if (await otpSah(user)) return;
+        } catch (e) { console.warn("Semakan OTP gagal:", e); return; }
+        const kembali = halamanSemasa() + location.search;
+        location.replace("login.html?otp=1&next=" + encodeURIComponent(kembali));
+    });
+}

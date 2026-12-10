@@ -21,7 +21,7 @@
 <body class="m-kemas min-h-screen bg-[#f5f7f9] flex items-center justify-center p-5">
 
   <div class="bg-white w-full max-w-sm p-8 rounded-3xl shadow-2xl border border-gray-100">
-    <h2 class="text-3xl font-bold mb-2 text-center text-[#153638]">
+    <h2 id="tajukLogin" class="text-3xl font-bold mb-2 text-center text-[#153638]">
       Login Akaun
     </h2>
 
@@ -47,6 +47,20 @@
       </button>
     </form>
 
+    <!-- LANGKAH 2: OTP EMEL -->
+    <div id="panelOtp" class="hidden space-y-4">
+      <p class="text-sm text-gray-600 text-center">Kod pengesahan 6 digit telah dihantar ke <strong id="otpEmel">emel anda</strong>. Kod sah selama 5 minit.</p>
+      <input id="otpKod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------"
+        class="w-full border border-gray-200 bg-gray-50 p-4 rounded-xl text-center text-2xl tracking-[0.5em] font-bold focus:outline-none focus:ring-2 focus:ring-[#153638]">
+      <p id="otpMesej" class="text-sm text-center min-h-[1.25rem]"></p>
+      <button id="otpSahkan" type="button" class="w-full bg-[#153638] hover:bg-[#1d4a4d] transition text-white py-4 rounded-xl font-semibold shadow-lg">Sahkan</button>
+      <div class="flex justify-between text-sm">
+        <button id="otpHantarSemula" type="button" class="text-[#153638] hover:underline disabled:text-gray-400 disabled:no-underline">Hantar semula kod</button>
+        <button id="otpKeluar" type="button" class="text-gray-500 hover:underline">Log keluar</button>
+      </div>
+    </div>
+
+    <div id="pautanBawah">
     <div class="mt-3 text-right">
         <a href="forgot-password.html" class="text-sm text-[#153638] hover:underline">Lupa kata laluan?</a>
     </div>
@@ -57,6 +71,7 @@
             Belum mempunyai akaun?
         </a>
     </div>
+    </div>
   </div>
 
  <script type="module">
@@ -64,7 +79,89 @@
     import { db, auth } from './firebase.js';
 
     // 2. Tarik fungsi yang digunakan sahaja
-    import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+    import { otpSah } from './otp.js';
+
+    const fungsi = getFunctions(undefined, "asia-southeast1");
+    const panggilHantarOtp = httpsCallable(fungsi, "hantarOtp");
+    const panggilSahkanOtp = httpsCallable(fungsi, "sahkanOtp");
+    const params = new URLSearchParams(location.search);
+
+    // Hanya benarkan kembali ke halaman dalam AQMS (contoh: "dashboard.html?x=1")
+    function halamanSeterusnya() {
+      const n = params.get("next") || "";
+      return /^[a-zA-Z0-9_-]+\.html(\?[^#]*)?$/.test(n) ? n : "";
+    }
+
+    // ---------- LANGKAH OTP ----------
+    const el = (id) => document.getElementById(id);
+    function mesejOtp(teks, ralat = false) {
+      el("otpMesej").textContent = teks;
+      el("otpMesej").className = "text-sm text-center min-h-[1.25rem] " + (ralat ? "text-red-600" : "text-gray-500");
+    }
+    let kiraTimer = null;
+    function kiraUndur(saat) {
+      const b = el("otpHantarSemula");
+      clearInterval(kiraTimer); b.disabled = true;
+      kiraTimer = setInterval(() => {
+        saat--; b.textContent = saat > 0 ? `Hantar semula (${saat}s)` : "Hantar semula kod";
+        if (saat <= 0) { clearInterval(kiraTimer); b.disabled = false; }
+      }, 1000);
+    }
+    async function hantarKod() {
+      mesejOtp("Menghantar kod...");
+      try {
+        const r = await panggilHantarOtp();
+        el("otpEmel").textContent = r.data.emel || "emel anda";
+        mesejOtp("Kod telah dihantar. Semak juga folder Spam.");
+        kiraUndur(60);
+      } catch (e) {
+        mesejOtp(e.message || "Gagal menghantar kod.", true);
+        const m = /tunggu (\d+) saat/i.exec(e.message || ""); if (m) kiraUndur(+m[1]);
+      }
+    }
+    // Papar panel OTP, hantar kod, dan tunggu sehingga disahkan
+    function langkahOtp() {
+      el("loginForm").classList.add("hidden");
+      el("pautanBawah").classList.add("hidden");
+      el("panelOtp").classList.remove("hidden");
+      el("tajukLogin").textContent = "Pengesahan 2 Langkah";
+      el("otpKod").focus();
+      hantarKod();
+      return new Promise((selesai) => {
+        const sahkan = async () => {
+          if (el("otpSahkan").disabled) return; // elak hantar dua kali
+          const kod = el("otpKod").value.replace(/\D/g, "");
+          if (kod.length !== 6) return mesejOtp("Masukkan 6 digit kod.", true);
+          el("otpSahkan").disabled = true; mesejOtp("Mengesahkan...");
+          try {
+            await panggilSahkanOtp({ kod });
+            await auth.currentUser.getIdToken(true); // ambil token baru bersama tanda OTP
+            mesejOtp("Berjaya disahkan.");
+            selesai();
+          } catch (e) {
+            mesejOtp(e.message || "Kod tidak sah.", true);
+            el("otpSahkan").disabled = false;
+          }
+        };
+        el("otpSahkan").onclick = sahkan;
+        el("otpKod").onkeydown = (ev) => { if (ev.key === "Enter") sahkan(); };
+        el("otpKod").oninput = () => { if (el("otpKod").value.replace(/\D/g, "").length === 6) sahkan(); };
+      });
+    }
+    el("otpHantarSemula").addEventListener("click", hantarKod);
+    el("otpKeluar").addEventListener("click", async () => { await signOut(auth); location.replace("login.html"); });
+
+    // Datang dari halaman lain (sesi aktif tetapi belum OTP): terus ke langkah OTP
+    if (params.get("otp") === "1") {
+      const henti = onAuthStateChanged(auth, async (user) => {
+        henti();
+        if (!user) return;
+        if (!(await otpSah(user))) await langkahOtp();
+        await teruskanLepasLogin(user.email || "");
+      });
+    }
     import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
@@ -75,7 +172,23 @@
 
       try {
         await signInWithEmailAndPassword(auth, email, password);
+        // Langkah 2: OTP emel (2FA)
+        if (!(await otpSah(auth.currentUser, true))) await langkahOtp();
+        await teruskanLepasLogin(email);
+      } catch (error) {
+        console.error(error);
+        alert("Ralat Log Masuk: " + error.message);
+      }
+    });
+
+    // Selepas kata laluan + OTP: semak peranan dan halakan
+    async function teruskanLepasLogin(email) {
+      try {
         const uid = auth.currentUser.uid;
+
+        // Kembali ke halaman asal jika datang dari pengawal OTP
+        const seterusnya = halamanSeterusnya();
+        if (seterusnya) { window.location.href = seterusnya; return; }
 
         // ==========================================
         // SEMAKAN 1: Adakah dia ADMIN HQ?
@@ -158,7 +271,7 @@
         console.error(error);
         alert("Ralat Log Masuk: " + error.message);
       }
-    });
+    }
  </script>
 </body>
 </html>
