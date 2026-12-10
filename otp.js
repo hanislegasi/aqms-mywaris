@@ -4,7 +4,7 @@
 // (Log masuk semula menukar auth_time, jadi OTP perlu dibuat semula.)
 // OTP_AKTIF = false untuk matikan 2FA sementara (contoh: kecemasan).
 // =====================================================================
-export const OTP_AKTIF = true;
+export const OTP_AKTIF = false;
 
 // Halaman yang tidak memerlukan OTP (awam / proses log masuk & daftar)
 export const HALAMAN_BEBAS = [
