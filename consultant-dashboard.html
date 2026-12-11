@@ -512,14 +512,14 @@ onAuthStateChanged(auth, async(user)=>{
     // Tarik semua dokumen serentak
     const timelinePromises = [];
     myClientUids.forEach(uid => {
-        timelinePromises.push(getDoc(doc(db, "users", uid, "wasiat", "maklumat")));
-        timelinePromises.push(getDoc(doc(db, "users", uid, "hibah", "maklumat")));
-        timelinePromises.push(getDoc(doc(db, "users", uid, "sepencarian", "maklumat")));
-        timelinePromises.push(getDoc(doc(db, "users", uid, "mawaris", "maklumat")));
-        timelinePromises.push(getDoc(doc(db, "users", uid, "corporate", "maklumat")));
-        timelinePromises.push(getDoc(doc(db, "users", uid, "corporate_tunggal", "maklumat")));
-        timelinePromises.push(getDoc(doc(db, "users", uid, "corporate_kongsi", "maklumat")));
-        timelinePromises.push(getDoc(doc(db, "users", uid, "corporate_zurri", "maklumat")));
+        timelinePromises.push(getDoc(doc(db, "users", uid, "ringkasan", "wasiat")));
+        timelinePromises.push(getDoc(doc(db, "users", uid, "ringkasan", "hibah")));
+        timelinePromises.push(getDoc(doc(db, "users", uid, "ringkasan", "sepencarian")));
+        timelinePromises.push(getDoc(doc(db, "users", uid, "ringkasan", "mawaris")));
+        timelinePromises.push(getDoc(doc(db, "users", uid, "ringkasan", "corporate")));
+        timelinePromises.push(getDoc(doc(db, "users", uid, "ringkasan", "corporate_tunggal")));
+        timelinePromises.push(getDoc(doc(db, "users", uid, "ringkasan", "corporate_kongsi")));
+        timelinePromises.push(getDoc(doc(db, "users", uid, "ringkasan", "corporate_zurri")));
     });
 
     const timelineSnaps = await Promise.all(timelinePromises);

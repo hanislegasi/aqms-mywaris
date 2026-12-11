@@ -2,7 +2,8 @@
 // AKSES PERUNDING KE DOKUMEN PELANGGAN (PDPA)
 // Lalai: perunding (AQC/AQP) TIDAK boleh lihat isi dokumen pelanggan.
 // Pelanggan (AQM) boleh beri kebenaran sementara (7 hari) dan tarik balik bila-bila masa.
-// Disimpan di users/{uid}.aksesPerunding = { sehingga, dibenarkanPada } atau null.
+// Disimpan di users/{uid}.aksesPerunding = { sehingga, sehinggaMs, dibenarkanPada } atau null.
+// Halaman perunding membaca users/{uid}/ringkasan/{produk} (status & tarikh sahaja, dijana Cloud Function).
 // =====================================================================
 import { db, auth } from './firebase.js';
 import { doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -12,8 +13,9 @@ export const TEMPOH_AKSES_HARI = 7;
 
 // Benar jika kebenaran pelanggan masih aktif
 export function aksesSah(userData) {
-    const s = userData?.aksesPerunding?.sehingga;
-    return !!s && new Date(s).getTime() > Date.now();
+    const a = userData?.aksesPerunding;
+    const ms = a?.sehinggaMs ?? (a?.sehingga ? new Date(a.sehingga).getTime() : 0);
+    return ms > Date.now();
 }
 
 const fmt = (iso) => new Date(iso).toLocaleString("ms-MY", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
@@ -57,7 +59,8 @@ export function pasangKadAkses() {
             if (benar && !confirm(`Benarkan perunding anda melihat isi dokumen anda (senarai waris, harta dan pembahagian) selama ${TEMPOH_AKSES_HARI} hari?\n\nAnda boleh tarik balik kebenaran ini bila-bila masa.`)) return;
             const kini = new Date();
             const nilai = benar
-                ? { sehingga: new Date(kini.getTime() + TEMPOH_AKSES_HARI * 864e5).toISOString(), dibenarkanPada: kini.toISOString() }
+                ? { sehingga: new Date(kini.getTime() + TEMPOH_AKSES_HARI * 864e5).toISOString(),
+                    sehinggaMs: kini.getTime() + TEMPOH_AKSES_HARI * 864e5, dibenarkanPada: kini.toISOString() }
                 : null;
             try {
                 await updateDoc(ref, { aksesPerunding: nilai });
@@ -96,4 +99,18 @@ export function kawalPreview() {
         } catch (e) { console.warn("Semakan akses perunding gagal:", e); }
         tolak();
     });
+}
+
+// Baca ringkasan produk (status & tarikh aliran kerja) untuk halaman perunding
+export function refRingkasan(uid, produk) {
+    return doc(db, "users", uid, "ringkasan", produk);
+}
+// Selepas perunding kemas kini borang: tunggu Cloud Function kemas kini ringkasan (maks ~10 saat)
+export async function tungguRingkasan(uid, produk, statusBaru) {
+    for (let i = 0; i < 20; i++) {
+        const s = await getDoc(refRingkasan(uid, produk));
+        if (s.exists() && s.data().status === statusBaru) return true;
+        await new Promise((ok) => setTimeout(ok, 500));
+    }
+    return false;
 }

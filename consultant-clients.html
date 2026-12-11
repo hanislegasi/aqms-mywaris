@@ -211,7 +211,7 @@ onAuthStateChanged(auth, async(user)=>{
         let workflowStatus = "DRAFTING";
 
         for(const module of modules){
-            const moduleSnap = await getDoc(doc(db, "users", docSnap.id, module.key, "maklumat"));
+            const moduleSnap = await getDoc(doc(db, "users", docSnap.id, "ringkasan", module.key));
             if(moduleSnap.exists()){
                 const moduleData = moduleSnap.data();
                 if(moduleData.status){
