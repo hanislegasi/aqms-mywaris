@@ -43,6 +43,8 @@ import { db, auth } from './firebase.js';
 // 2. Tarik fungsi Firestore yang berkaitan sahaja
 import { doc, getDoc, updateDoc, serverTimestamp, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { aksesSah, TEMPOH_AKSES_HARI } from './akses-perunding.js';
+let userDataAkses = {}; // users/{pelanggan} — untuk semak kebenaran lihat dokumen (PDPA)
 
 // Label status dokumen (Bahasa Melayu)
 const LABEL_STATUS = {
@@ -112,6 +114,7 @@ async function loadCustomerDetails(isAQP) {
 
     if(docSnap.exists()){
         const user = docSnap.data();
+        userDataAkses = user;
 
         // ======================
         // WASIAT
@@ -311,7 +314,11 @@ async function loadCustomerDetails(isAQP) {
             <p class="text-sm mt-3">No Dokumen : <strong>${esc(p.docRef)}</strong></p>
             <p class="text-sm mt-1">Status : <strong>${labelStatus(p.status)}</strong></p>
             <div class="mt-auto pt-5">
-                <a href="${p.preview}?uid=${userId}" target="_blank" class="block w-full bg-[#153638] hover:bg-[#1d4a4d] text-white text-center py-3 rounded-xl font-semibold">👁 View Dokumen</a>
+                ${aksesSah(userDataAkses)
+                    ? `<a href="${p.preview}?uid=${userId}" target="_blank" class="block w-full bg-[#153638] hover:bg-[#1d4a4d] text-white text-center py-3 rounded-xl font-semibold">👁 View Dokumen</a>
+                       <p class="text-xs text-amber-700 text-center mt-2">Dibenarkan pelanggan sehingga ${new Date(userDataAkses.aksesPerunding.sehingga).toLocaleDateString("ms-MY")}</p>`
+                    : `<div class="w-full bg-gray-100 text-gray-500 text-center py-3 rounded-xl font-semibold">🔒 Dokumen Sulit</div>
+                       <p class="text-xs text-gray-500 text-center mt-2">Perlu kebenaran pelanggan (di dashboard pelanggan: "Benarkan ${TEMPOH_AKSES_HARI} Hari").</p>`}
             </div>
         </div>
 
