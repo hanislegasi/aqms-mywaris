@@ -595,8 +595,8 @@ Tarikh
 <br>
 <strong>PENGESAHAN SAKSI</strong>
 <p>
-Kami yang bertandatangan di bawah mengesahkan bahawa Pemberi Hibah telah menandatangani dokumen ini di hadapan kami dan pada pemerhatian kami, 
-Pemberi Hibah berada dalam keadaan waras serta membuat Dokumen Pelantikan Pemegang Amanah ini secara sukarela.
+Kami yang bertandatangan di bawah mengesahkan bahawa Pemegang Amanah telah menandatangani dokumen ini di hadapan kami dan pada pemerhatian kami, 
+Pemegang Amanah berada dalam keadaan waras serta menerima pelantikan sebagai Pemegang Amanah ini secara sukarela.
 </p>
 
 <table
