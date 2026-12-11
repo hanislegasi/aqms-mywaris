@@ -207,7 +207,7 @@ const buySellAgreementContent = `
         <table width="100%" style="margin-bottom:15px; border-collapse:collapse;">
             <tr valign="top"><td width="30">1.</td><td style="padding-bottom:8px;">Bagi memastikan kelancaran dan ketersediaan dana untuk melaksanakan obligasi belian saham di bawah Fasal 2, Syarikat dan/atau Pihak-Pihak hendaklah mengambil, mencarum, dan mengekalkan <strong>Polisi Takaful (Keyman)</strong> (No. Polisi: ........................................................) ke atas hayat setiap Pemegang Saham, dengan jumlah perlindungan yang sekurang-kurangnya menyamai anggaran nilai pasaran pegangan saham masing-masing.</td></tr>
             <tr valign="top"><td width="30">2.</td><td style="padding-bottom:8px;">Apabila berlakunya Kejadian Pemicu, apa-apa pampasan dan/atau hasil tuntutan yang dibayar di bawah Polisi Takaful tersebut hendaklah dipegang amanah semata-mata bagi tujuan melunaskan balasan belian saham kepada Wasi/Pentadbir Pemegang Saham Terjejas.</td></tr>
-            <tr valign="top"><td width="30">3.</td><td style="padding-bottom:8px;">Sekiranya hasil Polisi Takaful tidak mencukupi untuk melunaskan sepenuhnya Nilai Saksama, baki boleh dibayar secara ansuran munasabah tanpa faedah dalam tempoh tidak melebihi tiga puluh enam (36) bulan, dengan ,<em>Ta'widh</em> (jika berlaku lewat bayar) mengikut Fasal 1A.3.</td></tr>
+            <tr valign="top"><td width="30">3.</td><td style="padding-bottom:8px;">Sekiranya hasil Polisi Takaful tidak mencukupi untuk melunaskan sepenuhnya Nilai Saksama, baki boleh dibayar secara ansuran munasabah tanpa faedah dalam tempoh tidak melebihi tiga puluh enam (36) bulan, dengan <em>Ta'widh</em> (jika berlaku lewat bayar) mengikut Fasal 1A.3.</td></tr>
         </table>
     </div>
 
@@ -260,7 +260,7 @@ const buySellAgreementContent = `
         <h3 style="font-size:16px; font-weight:bold; margin-top:20px; margin-bottom:10px; color:#153638;">FASAL 6: KESAN MENGIKAT & UNDANG-UNDANG GUNA PAKAI</h3>
         <table width="100%" style="margin-bottom:15px; border-collapse:collapse;">
             <tr valign="top"><td width="30">1.</td><td style="padding-bottom:8px;">Perjanjian ini adalah mengikat ke atas waris, pentadbir, wasi, pewaris, dan wakil peribadi yang sah di sisi undang-undang bagi setiap Pihak di sini.</td></tr>
-            <tr valign="top"><td width="30">2.</td><td style="padding-bottom:8px;">Perjanjian ini hendaklah ditafsirkan, dikawal selia, dan dikuatkuasakan selaras dengan ,<strong>Undang-Undang Malaysia, termasuk Akta Kontrak 1950 dan Akta Syarikat 2016</strong>, dan tertakluk kepada bidang kuasa khusus, Hukum Syarak yang terpakai di Malaysia.</td></tr>
+            <tr valign="top"><td width="30">2.</td><td style="padding-bottom:8px;">Perjanjian ini hendaklah ditafsirkan, dikawal selia, dan dikuatkuasakan selaras dengan <strong>Undang-Undang Malaysia, termasuk Akta Kontrak 1950 dan Akta Syarikat 2016</strong>, dan tertakluk kepada bidang kuasa khusus, Hukum Syarak yang terpakai di Malaysia.</td></tr>
         </table>
     </div>
 

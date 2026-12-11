@@ -968,8 +968,8 @@ Tarikh
 <br>
 <strong>PENGESAHAN SAKSI</strong>
 <p>
-Kami yang bertandatangan di bawah mengesahkan bahawa Pemberi Hibah telah menandatangani dokumen ini di hadapan kami dan pada pemerhatian kami, 
-Pemberi Hibah berada dalam keadaan waras serta membuat Hibah ini secara sukarela.
+Kami yang bertandatangan di bawah mengesahkan bahawa Penerima Hibah telah menandatangani dokumen ini di hadapan kami dan pada pemerhatian kami, 
+Penerima Hibah berada dalam keadaan waras serta menerima Hibah ini secara sukarela.
 </p>
 
 <table
